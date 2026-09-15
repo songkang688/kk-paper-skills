@@ -17,12 +17,15 @@
 
 | 模式 | 路径 |
 |---|---|
-| kkstoryline | 论文旁边 `kkstoryline_work_<venue>_<YYYYMMDD-HHMM>/` |
+| kkstoryline（V1，默认） | 论文旁边 `kkstoryline_work_<venue>_<YYYYMMDD-HHMM>/` |
+| kkstoryline-v2（仅点名） | 论文旁边 `kkstoryline_v2_work_<稿件名>_<YYYYMMDD-HHMM>/`，venue 可选 |
 | 润色（超两段） | `polish_reports/<venue>_<YYYYMMDD-HHMM>-润色对照.md` |
 | 审稿 | `paper_reviews/<venue>_<YYYYMMDD-HHMM>/` |
 | 终检 | `final_check/<venue>_<YYYYMMDD-HHMM>-终检报告.md` |
 | 找创新点 | `ideation/<主题>_<venue>_<YYYYMMDD-HHMM>/` |
 | yfnskills 任务夹 | 在它自己的 `polish-vN/` 等名字前加同一套前缀，或把整个任务夹放进 `yfn_<venue>_<YYYYMMDD-HHMM>/` |
+| 已有图转可编辑 | `figures_<venue或主题>_<YYYYMMDD-HHMM>/` |
+| 论文科研图全流程（Image2.5） | `figures25_<venue或主题>_<YYYYMMDD-HHMM>/`，外发 ZIP+PNG+PPTX+VSDX |
 
 ## 公共资产 vs 投稿产物（划分原则）
 

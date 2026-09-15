@@ -1,0 +1,6 @@
+interface:
+  display_name: "KK Story V2"
+  short_description: "沿用原七步流程，增强近邻文献学习、全文故事线契约、逐句润色、独立审修与交付"
+  default_prompt: "请用 $kkstoryline-v2 在原流程基础上处理我的论文：先学习十篇近邻高质量论文，以故事线 ToDoList 统一分节逐句润色，完成独立审修、前后评分及精简 ZIP；默认保留原稿格式和事实边界。仅在我点名 V2 时使用，未点名走 kkstoryline V1。"
+policy:
+  allow_implicit_invocation: false

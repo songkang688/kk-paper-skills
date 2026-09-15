@@ -1,0 +1,322 @@
+{
+  "schema_version": "1.0",
+  "figure_id": "Figure01_Overall",
+  "source_image": "../delivery/Figure01_Overall_Final_4K.png",
+  "source_sha256": "REPLACE_WITH_APPROVED_MASTER_SHA256",
+  "canvas": {
+    "width_px": 1920,
+    "height_px": 1080,
+    "long_edge_pt": 960,
+    "background": "#FFFFFF"
+  },
+  "elements": [
+    {
+      "id": "E00",
+      "type": "text",
+      "bucket": "editable",
+      "bbox_px": [
+        100,
+        60,
+        1720,
+        120
+      ],
+      "text": "INTERNAL FILE BACKEND TEST",
+      "style": {
+        "font_size_px": 66,
+        "bold": true,
+        "stroke": null
+      },
+      "z_order": 1
+    },
+    {
+      "id": "E01",
+      "type": "rounded_rect",
+      "bucket": "editable",
+      "bbox_px": [
+        140,
+        260,
+        420,
+        240
+      ],
+      "text": "Input features\nX",
+      "style": {
+        "fill": "#BFDCE7",
+        "stroke": "#477593",
+        "font_size_px": 54
+      },
+      "z_order": 2
+    },
+    {
+      "id": "E02",
+      "type": "rounded_rect",
+      "bucket": "editable",
+      "bbox_px": [
+        750,
+        260,
+        420,
+        240
+      ],
+      "text": "Verified module\nY = X + Δ",
+      "style": {
+        "fill": "#F5D8BF",
+        "stroke": "#B97748",
+        "font_size_px": 54
+      },
+      "z_order": 2
+    },
+    {
+      "id": "E03",
+      "type": "rounded_rect",
+      "bucket": "editable",
+      "bbox_px": [
+        1360,
+        260,
+        420,
+        240
+      ],
+      "text": "Output features\nY",
+      "style": {
+        "fill": "#D9E4C2",
+        "stroke": "#729758",
+        "font_size_px": 54
+      },
+      "z_order": 2
+    },
+    {
+      "id": "L01",
+      "type": "connector",
+      "bucket": "editable",
+      "points_px": [
+        [
+          560,
+          380
+        ],
+        [
+          750,
+          380
+        ]
+      ],
+      "start": {
+        "id": "E01",
+        "side": "right"
+      },
+      "end": {
+        "id": "E02",
+        "side": "left"
+      },
+      "style": {
+        "stroke": "#17273E",
+        "stroke_width_px": 5
+      },
+      "z_order": 4
+    },
+    {
+      "id": "L02",
+      "type": "connector",
+      "bucket": "editable",
+      "points_px": [
+        [
+          1170,
+          380
+        ],
+        [
+          1360,
+          380
+        ]
+      ],
+      "start": {
+        "id": "E02",
+        "side": "right"
+      },
+      "end": {
+        "id": "E03",
+        "side": "left"
+      },
+      "style": {
+        "stroke": "#17273E",
+        "stroke_width_px": 5
+      },
+      "z_order": 4
+    },
+    {
+      "id": "E04",
+      "type": "ellipse",
+      "bucket": "editable",
+      "bbox_px": [
+        900,
+        650,
+        120,
+        120
+      ],
+      "text": "+",
+      "style": {
+        "fill": "#FFFFFF",
+        "font_size_px": 75,
+        "stroke_width_px": 4
+      },
+      "z_order": 3
+    },
+    {
+      "id": "L03",
+      "type": "connector",
+      "bucket": "editable",
+      "points_px": [
+        [
+          960,
+          500
+        ],
+        [
+          960,
+          650
+        ]
+      ],
+      "start": {
+        "id": "E02",
+        "side": "bottom"
+      },
+      "end": {
+        "id": "E04",
+        "side": "top"
+      },
+      "style": {
+        "stroke": "#729758",
+        "stroke_width_px": 4,
+        "dash": true
+      },
+      "z_order": 4
+    },
+    {
+      "id": "R01",
+      "type": "raster",
+      "bucket": "preserved",
+      "bbox_px": [
+        150,
+        680,
+        240,
+        150
+      ],
+      "crop_path": "crop.png",
+      "preserve_reason": "synthetic texture for serializer test only",
+      "z_order": 2
+    },
+    {
+      "id": "E05",
+      "type": "text",
+      "bucket": "editable",
+      "bbox_px": [
+        100,
+        850,
+        1720,
+        100
+      ],
+      "text": "Native shapes / editable labels / attached connectors / local raster",
+      "style": {
+        "font_size_px": 36,
+        "stroke": null
+      },
+      "z_order": 3
+    },
+    {
+      "id": "E06",
+      "type": "polygon",
+      "bucket": "editable",
+      "bbox_px": [
+        1320,
+        660,
+        240,
+        180
+      ],
+      "points_px": [
+        [
+          1320,
+          690
+        ],
+        [
+          1380,
+          660
+        ],
+        [
+          1560,
+          660
+        ],
+        [
+          1500,
+          690
+        ]
+      ],
+      "style": {
+        "fill": "#BFDCE7",
+        "stroke": "#477593"
+      },
+      "z_order": 2
+    },
+    {
+      "id": "E07",
+      "type": "polygon",
+      "bucket": "editable",
+      "bbox_px": [
+        1320,
+        690,
+        180,
+        150
+      ],
+      "points_px": [
+        [
+          1320,
+          690
+        ],
+        [
+          1500,
+          690
+        ],
+        [
+          1500,
+          840
+        ],
+        [
+          1320,
+          840
+        ]
+      ],
+      "style": {
+        "fill": "#DFEDF2",
+        "stroke": "#477593"
+      },
+      "z_order": 2
+    },
+    {
+      "id": "E08",
+      "type": "polygon",
+      "bucket": "editable",
+      "bbox_px": [
+        1500,
+        660,
+        60,
+        180
+      ],
+      "points_px": [
+        [
+          1500,
+          690
+        ],
+        [
+          1560,
+          660
+        ],
+        [
+          1560,
+          810
+        ],
+        [
+          1500,
+          840
+        ]
+      ],
+      "style": {
+        "fill": "#A7CBDD",
+        "stroke": "#477593"
+      },
+      "z_order": 2
+    }
+  ]
+}

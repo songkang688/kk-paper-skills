@@ -1,0 +1,5 @@
+Pillow>=10.4,<13
+python-pptx>=1.0,<2
+lxml>=5,<7
+numpy>=1.26,<3
+scikit-image>=0.24,<1

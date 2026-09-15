@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "scope": "overall",
+  "source_priority": [],
+  "sources": [],
+  "facts": [],
+  "nodes": [],
+  "edges": [],
+  "labels": [],
+  "formulas": [],
+  "parameter_sharing": [],
+  "frozen_trainable": [],
+  "stages": [],
+  "allowed_abstractions": [],
+  "forbidden_additions": [],
+  "unresolved_conflicts": [],
+  "status": "draft"
+}

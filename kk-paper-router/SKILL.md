@@ -11,11 +11,14 @@ description: >-
   派发 5 个独立审稿子 agent（reviewforge-openreview、aaai-review-simulator、
   academic-paper-reviewer、scholar-evaluation、peer-review），各自保存独立报告，
   父进程汇总输出最终评审意见。提到袁老师/袁非牛/yfn 风格时整条任务转 yfnskills
-  按其内部工作流执行。要一键大改、故事线升级加逐句润色时转 kkstoryline 七步
-  流水线自治执行。Use when the user mentions 论文, paper, manuscript,
+  按其内部工作流执行。要一键大改、故事线升级加逐句润色时**默认转 kkstoryline
+  （V1）七步流水线**；只有用户明确点名 kkstoryline-v2 / KK Story V2 / 故事线 V2
+  才转 `kkstoryline-v2`。Use when the user mentions 论文, paper, manuscript,
   审稿, 评审, 润色, 翻译论文, 写初稿, 终检, 最终审查, 一致性检查, 查引用, rebuttal,
-  投稿, 选期刊, 找创新点, 选题, 研究缺口, 袁老师风格, kkstoryline, 一键改论文,
-  故事线, 跑实验, 训练, GPU, 论文转PPT, 组会汇报, 研究进展, 画图, 图转PPT,
+  投稿, 选期刊, 找创新点, 选题, 研究缺口, 袁老师风格, kkstoryline, kkstoryline-v2,
+  故事线 V2, 一键改论文,
+  故事线, 跑实验, 训练, GPU, 论文转PPT, 组会汇报, 研究进展, 画图, 画论文图,
+  画架构图, 整体架构图, Image2.5, 科研图全流程, 图转PPT, 图转Visio,
   图片转可编辑, 复现这张图, 图转VBA, or any academic
   paper task, including when the user explicitly names a specific skill.
   用户即使点名某个具体 skill，也先经过本路由套上附加约束与联动再转发执行，
@@ -45,7 +48,8 @@ description: >-
 | 开新稿 / 搭框架 / 模板 / 真假与 XX 占位 / 投稿打包 | `paper-skill` |
 | 写初稿 / 写或改章节 | 【写初稿模式】见下。**根据已有论文来写的，先复用 `paper_context`，写句子时就要守 11 条风格，不是写完再另说要不要润色** |
 | 用袁老师风格写 / 改 / 中翻英 / 审阅把关挑毛病 / 回复审稿（提到袁老师、袁非牛、yfn） | `yfnskills` 整条接管：接稿问诊后按其内部四条工作流走（整篇初稿、润色、中翻英、rebuttal），交付 md+PDF 成对。**语句与写作规则用 yfnskills 自己那套**（不注入 11 条，冲突时以 yfnskills 为准），**但润色交付形制与 story 一致、缺一不可**：导师口吻意见书 + 逐句五段句卡对照（改前/改后/改前翻译/改后翻译/为什么改，全覆盖不合并）+ 完整改后终稿 final（`revised/` tex+pdf）。**交付层规则一律以本路由为准**（目录 `yfn_<venue>_<时间戳>/`、落盘即转带封面 PDF、复用 `paper_context`、rebuttal 先读 `paper_reviews/`），事实性红线两边一致 |
-| 跑 kkstoryline / 一键改论文 / 故事线升级加逐句润色 | `kkstoryline` 七步流水线自治执行。**先定 venue 再建目录** `kkstoryline_work_<venue>_<YYYYMMDD-HHMM>/`（例 `kkstoryline_work_ICASSP_20260831-0021`），然后切分、双份意见、ToDoList、六路逐句润色、汇总、三格式成稿。路由不拆解其步骤。**第 5 步逐句润色必须注入** polish-mode 的 11 条语句风格，润色调 `scipilot-writing-skill` 并跑 writing_lint。基础提取先查 `paper_context/<稿件名>/` 复用、缺才补建到那里（跨投稿跨 skill 共用），不重复转换 |
+| 跑 kkstoryline / 一键改论文 / 故事线升级加逐句润色 | **默认 `kkstoryline`（V1）**，七步流水线自治执行。**先定 venue 再建目录** `kkstoryline_work_<venue>_<YYYYMMDD-HHMM>/`（例 `kkstoryline_work_ICASSP_20260831-0021`），然后切分、双份意见、ToDoList、六路逐句润色、汇总、三格式成稿。路由不拆解其步骤。**第 5 步逐句润色必须注入** polish-mode 的 11 条语句风格，润色调 `scipilot-writing-skill` 并跑 writing_lint。基础提取先查 `paper_context/<稿件名>/` 复用、缺才补建到那里（跨投稿跨 skill 共用），不重复转换。**没点 V2 不准走 `kkstoryline-v2`** |
+| 点名 kkstoryline-v2 / KK Story V2 / 故事线 V2 / kkstoryline-2 | 才转 `kkstoryline-v2`。在 V1 七步上加第 0 步近邻文献、故事线契约、独立审修、比较与 ZIP。venue 可选，目录 `kkstoryline_v2_work_<稿件名>_<YYYYMMDD-HHMM>/`。交接边界见 [references/academic-handoff.md](references/academic-handoff.md)。第 5 步同样注入 11 条。未点名即使本机装着 V2 也回 V1 |
 | 润色 / 中译英 / 去 AI 味 / 缩写扩写 | 读 [references/polish-mode.md](references/polish-mode.md)。**给了整篇论文就默认全文润色，不问范围**。三级拆分：先把全文切成几个部分、每部分拆段落、每段拆句子，逐句执行，逐句出改前/改后/改前翻译/改后翻译/为什么改五段句卡对照；部分数 ≥5 时按部分并行派子 agent，父进程按原顺序拼成总版、通读做合并复审再转带封面 PDF。点名袁老师风格的转 `yfnskills` |
 | 审稿 / 评审 / 看能不能中 / 模拟审稿人 | 读 [references/review-mode.md](references/review-mode.md)，并行派 5 个审稿子 agent，五份报告落盘后父进程综合。**点名让袁老师审阅把关的走 `yfnskills`，不派 5 路** |
 | 发表前最终审查 / 终检 / 投稿前过一遍 | 读 [references/final-check-mode.md](references/final-check-mode.md)，十步全面体检：一致性、逐句语法、标点微排版、公式符号、图表细节、引用文献、数值清零、格式合规（对齐官网实测）、投稿材料元数据、体检总表加 P0/P1/P2 报告 |
@@ -55,12 +59,24 @@ description: >-
 | 跑实验 / 自动实验循环 / 训练跑得怎么样 / GPU 空不空 | 读 [references/experiment-mode.md](references/experiment-mode.md)：开跑用 `auto-experiment`，查进度用 `experiment-status`，查卡用 `gpu-monitor`。ideation 交付的代码是实验对象，`MEMORY_LOG.md` 的结果回流当写作数值底本 |
 | 论文转 PPT / 组会汇报 / 文献汇报幻灯片 | `nature-paper2ppt`，出中文 PPTX 加讲稿备注。**只用这一个，不许用 `pptx`、`presenton`、`baoyu-slide-deck`**——那三个是通用做片子的，不懂论文汇报的叙事结构与讲稿分工。启动带上 `paper_context/<稿件名>/` 吃透档案，贡献点、数值、图表说明直接取档案，不重读全文；没建档的先走 intake。产物落 `slides_<venue或主题>_<YYYYMMDD-HHMM>/`，PPTX 是成品格式不转 PDF |
 | 写研究进展 / 阶段汇报 / 本周做了什么 | `progress-report`，读 `MEMORY_LOG.md` 与实验日志出结构化进展报告 |
-| 画实验结果图 / 消融图 | `scientific-visualization`，从数据出图 |
-| 把这张图做成可编辑的 / 图转 PPT 形状 / 复现论文里的架构图 / 图转 VBA | `kkimage-visio-ppt`：图片重建成可编辑 Office Shapes，出 `.bas` 宏加 `.pptx`，照它的硬触发条件把复杂原图元素保留为裁图。**只做「已有图片 → 可编辑图形」**——从数据画图走 `scientific-visualization`，从零设计示意图走 `baoyu-diagram`。重建自己论文的图时先读 `paper_context` 里的图注与模块名，不靠看图猜；图与正文不一致要报出来。产物落 `figures_<venue或主题>_<YYYYMMDD-HHMM>/` |
+| 画实验结果图 / 消融图 | `scientific-visualization`，从数据出图。**禁止用图像模型伪造曲线或实验照片** |
+| 画论文架构图 / overall / 模块图 / LoRA 图 / Image2.5 优化科研图 / 要 4K 主图加 PPT 和 Visio | `kkimage25-paper-figure`：材料与事实锁定 → 参考风格 → 实际生图并校正唯一 4K 主图 → 内置 `kkimage-visio-ppt` 转同版 PPTX+VSDX → 渲染核验 → 白名单 ZIP。**未指范围默认画一张 overall**，不擅自扩成套装。启动带上 `paper_context`，模块名、图注、术语从档案取，不靠参考图当技术事实。产物落 `figures25_<venue或主题>_<YYYYMMDD-HHMM>/`。P3 转文件传 `parent_routed=true, caller=kkimage25-paper-figure, stage=convert-only`，禁止回环。写初稿/kkstoryline 在方法与证据锁定后、终稿编译前可按需调用，不重跑改稿流水线 |
+| 把这张已有图做成可编辑的 / 图转 PPT 形状 / 复现论文里的现成架构图 / 图转 VBA | `kkimage-visio-ppt`：图片重建成可编辑 Office Shapes，出 `.bas` 宏加 `.pptx`，照它的硬触发条件把复杂原图元素保留为裁图。**只做「已有图片 → 可编辑图形」**——从零画论文图走 `kkimage25-paper-figure`，从数据画图走 `scientific-visualization`。重建自己论文的图时先读 `paper_context` 里的图注与模块名，不靠看图猜；图与正文不一致要报出来。产物落 `figures_<venue或主题>_<YYYYMMDD-HHMM>/` |
 | LaTeX 编译报错 / 公式排版 | `latex-writer` |
 | 查参考文献真假 | `cite-verify` |
 | 回复审稿意见 / rebuttal / 修回信 | `nature-response`。启动时带上吃透档案，本地 `paper_reviews/` 里有模拟审稿报告的一并读入，把模拟审出的问题提前挡在回复里。点名袁老师风格的走 `yfnskills` 的 rebuttal_workflow |
 | 选会选刊 | 期刊用 `journal-match`（按范围与影响力匹配并出报告）。会议没有专职 skill，走 `paper-skill` 的 venue 匹配流程，必要时联网查官方 CFP 与截稿 |
+
+<!-- BEGIN KKIMAGE25_PAPER_FIGURE -->
+### 科研图一体化：Image2.5 + 配套可编辑文件
+
+触发：画论文架构图/总体图/模块图，并要求 Image2.5 优化图、PPT、Visio 或全流程配套。
+路由：`kkimage25-paper-figure/SKILL.md`。
+默认：未明确局部范围画一张 overall；一个最终图版；4K PNG + 同版可编辑 PPTX + 原生 VSDX，最后 ZIP。
+执行顺序：材料/事实锁定 → 参考风格 → 实际图像生成与校正 → 冻结唯一主图 → kkimage-visio-ppt 重建 → 两格式渲染核验 → 白名单交付。
+图像转换是子阶段，传递 `parent_routed=true, caller=kkimage25-paper-figure, stage=convert-only`，避免循环路由；仍需遵守主路由铁律。
+仅转已有图继续走原 kkimage-visio-ppt；真实实验曲线继续走 scientific-visualization；不要重跑不需要的 kkstoryline 阶段。
+<!-- END KKIMAGE25_PAPER_FIGURE -->
 
 ## 写初稿模式
 
@@ -74,7 +90,7 @@ description: >-
    句级句卡，避免故事没定就抠字；三层一完，立刻按 polish-mode 对这篇初稿
    全文逐句出五段句卡对照并转带封面 PDF，中间不停。根据已有论文写初稿也走这条，
    因为交出来的同样是要投稿的英文稿。同一篇稿要大改故事线加逐句润色的，
-   不走这三层，走 `kkstoryline`（第 5 步同样注入 11 条）。
+   不走这三层，走 `kkstoryline` V1（第 5 步同样注入 11 条）。点名 V2 才走 `kkstoryline-v2`。
 
 用户点名袁老师风格的初稿不走这三层，整条转 `yfnskills` 的 draft_workflow
 （五路分节子 agent 并行加父节点融合，出 tex/pdf/docx）。
@@ -141,11 +157,14 @@ description: >-
 - **技能互通**：各 skill 不是孤岛，执行中需要其他能力时直接调对应 skill。
   例如 `paragraph-compare-polish` 产出最终润色版时，润色执行必须遵守
   polish-mode 的五段句卡契约与 11 条风格规则；`paper-version-compare` 选完主线
-  要改稿时接润色模式；ideation 出的方案要写成章节时走写初稿模式。
+  要改稿时接润色模式；ideation 出的方案要写成章节时走写初稿模式；写初稿或
+  `kkstoryline` 在方法、证据、术语锁定后、终稿编译前要出架构/机制图时，接
+  `kkimage25-paper-figure`，不重跑改稿步骤。`kkimage25-paper-figure` 转文件阶段
+  只调内置 visio-ppt 子流程，禁止再经路由从零画图。
   互通时各 skill 的铁律同时生效，冲突时以更严格的一方为准。
-- **自治工作流的注入规则**：`yfnskills` 与 `kkstoryline` 都是完整流水线，
-  路由不拆解其步骤，但要不要注入本系统的语言标准，按该流水线自己有多厚判断，
-  两者不一视同仁。
+- **自治工作流的注入规则**：`yfnskills`、`kkstoryline`（V1）与 `kkstoryline-v2`
+  都是完整流水线，路由不拆解其步骤，但要不要注入本系统的语言标准，按该流水线
+  自己有多厚判断，不一视同仁。**故事线默认 V1**，V2 只在点名时进入。
   - `yfnskills` **不注入**：它自带 80 条规则白名单、按章节量化的语言画像、
     9 个章节 playbook，是一套自成体系的作者风格。塞 11 条 KK 风格会与它的
     硬规则打架（如目的从句结构、Results 不用 we propose、时态纪律），
@@ -158,15 +177,19 @@ description: >-
     `final_paper` 三格式，yfnskills 的 final 是 `revised/` 的 tex+pdf。逐句句卡用
     哪套语句判据按各自的写作规则（story 用 11 条，yfnskills 用它自己那套），
     但「逐句五段句卡 + final」这个形制两边都不许省。分头改完后都要通读整篇做合并复审连贯性。
-  - `kkstoryline` **注入第 5 步**：它的润色标准卡流程厚但语言标准薄，
+  - `kkstoryline`（V1，默认）**注入第 5 步**：它的润色标准卡流程厚但语言标准薄，
     句子层面只有「更紧凑更专业更地道」一句空话。派发 6 个润色子 agent 时
     把 polish-mode 的 11 条语句风格作为具体判据写进 prompt，执行调
     `scipilot-writing-skill` 并跑 writing_lint。该条已写进其 SKILL.md
     第五节派发模板 e) 条，含四处路径探测顺序；11 条原文另存一份在它的
     `prompts/提示词6_逐句润色执行.md` 里兜底，父进程漏填路径也不会退化成
     「更紧凑更专业更地道」那句空话。升级上游包后这两处都要重新加回。
-  - 事实性红线三方本来一致，无需注入。吃透档案照常互通：`paper_context/` 是
-    稿件级公共资产，先给它们带上；kkstoryline 的基础提取也落到那里，
+  - `kkstoryline-v2`（仅点名）：按其内部增强流程自治（第 0 步文献、venue 可选、
+    原生 Final、ZIP）。第 5 步同样注入 11 条并调 `scipilot-writing-skill`。
+    交付层仍过路由：复用 `paper_context`、报告 md 即转 PDF、语言分工、事实红线。
+    不要把 V1 的强制 venue 目录套到 V2 上。
+  - 事实性红线本来一致，无需注入。吃透档案照常互通：`paper_context/` 是
+    稿件级公共资产，先给它们带上；两条故事线的基础提取都落到那里，
     不在各自工作目录里重复转换。
 
 ## 明确不转发

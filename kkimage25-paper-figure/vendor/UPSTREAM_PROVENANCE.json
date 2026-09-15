@@ -1,0 +1,21 @@
+{
+  "source_archive": "kkimage-visio-ppt-20260915.zip",
+  "source_archive_sha256": "62b70dcd4f9fd526ef707060c4defb000374321c9e6e201247134685ecd536ad",
+  "integration_policy": "upstream files preserved verbatim; bridge is in parent references/CONVERSION_BRIDGE_CN.md",
+  "files": {
+    "SKILL.md": "a3f82a4f24f2674fe66ba3d3f75dd3fdf064ef7efa4bbb6ba4f89687341ccfc8",
+    "scripts/crop_preserved_elements.py": "51c66c2353a8a1c716a5b46a410bf8b04d24a19ff4733bc23ba1306d24527b76",
+    "scripts/compare_images.py": "4d8b3d654a2ba8ffd267e607af6d0ccc7086b38ff15b6645e58400bae9b0ceea",
+    "scripts/vba_lint.py": "97572e4d1cbcd332c4f19ddc9789d6aea59be8fac48b507e9d344ab894b8f14e",
+    "scripts/detect_office_environment.py": "04b33b4348699b0050fafd3335c711bb36d6179ffcf6e6e4798b9826389efa1a",
+    "scripts/run_powerpoint_vba_macos.py": "b253b40fd4d18fe9801f855e36b1eaa036bee02832163c17b0ae14281d107700",
+    "scripts/run_powerpoint_vba_windows.ps1": "09dfff09199623dc40239c91eda4dc38217052468b6c2351096000e3f0931351",
+    "scripts/coordinate_helper.py": "fed386ede2e947fb6225de8dca87f83dd80d20b4f86302f12ef12b2b3a973a26",
+    "agents/openai.yaml": "278e7b0bc156191f746f0d2a5c03a02e825c5f1173421e296c20675d06666d71",
+    "references/reconstruction-checklist.md": "5c11840973fccda7ef6bf789fe07a5d6c8b62833952a474b63dc79891e994cf1",
+    "references/vba-shape-patterns.md": "42d4895b1f19e3ffeb70231ce8a2929286b1a73dcb330c45cab35d514cf4fa18",
+    "references/output-template.md": "b398c6027a16d7c2877dfe13306a159f2b5297cec59337df79f0c380755e787f",
+    "assets/image-to-vba.svg": "afe7863fa9ee963a5d2024ac9e8b62380dacd29badbd6fff60c68955ea9d6bfd",
+    "assets/.gitkeep": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+  }
+}

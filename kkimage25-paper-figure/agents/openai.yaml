@@ -1,0 +1,6 @@
+interface:
+  display_name: "KK Image2.5 科研图全流程"
+  short_description: "论文/代码 → 优化 4K 图 → 同版 PPTX / Visio → ZIP"
+  default_prompt: "Use $kkimage25-paper-figure to create one technically grounded, Image2.5-optimized research figure, then matching editable PPTX and native VSDX; default to an overall architecture and deliver one final ZIP."
+policy:
+  allow_implicit_invocation: true

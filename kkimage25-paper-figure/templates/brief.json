@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "figure_id": "Figure01_Overall",
+  "scope": "overall",
+  "inputs": [],
+  "preferred_engine": "image2.5",
+  "exact_model_required": false,
+  "native_4k_required": false,
+  "canvas": {
+    "width_px": 3840,
+    "height_px": 2160,
+    "print_width_mm": 180
+  },
+  "language": {
+    "figure": "en",
+    "notes": "zh-CN"
+  },
+  "style_refs": [
+    "S03",
+    "S02"
+  ],
+  "output_formats": [
+    "png",
+    "pptx",
+    "vsdx"
+  ],
+  "extra_deliverables": false
+}

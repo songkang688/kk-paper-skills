@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "status": "not_run",
+  "name": "Figure01_Overall",
+  "source_image_sha256": null,
+  "generation": {
+    "tool": null,
+    "requested_model": "image2.5",
+    "actual_model": null,
+    "model_verified": false,
+    "call_evidence": null,
+    "performed": false
+  },
+  "resolution": {
+    "source_size": null,
+    "final_size": null,
+    "origin": null,
+    "native_verified": false
+  },
+  "gates": {
+    "source_grounding": "not_run",
+    "scientific_correctness": "not_run",
+    "visual_master": "not_run",
+    "print_legibility": "not_run",
+    "editability": "not_run",
+    "same_version": "not_run"
+  },
+  "expected_labels": [],
+  "renders": {
+    "pptx": {
+      "status": "not_run",
+      "path": null,
+      "sha256": null,
+      "ssim": null,
+      "engine": null
+    },
+    "vsdx": {
+      "status": "not_run",
+      "path": null,
+      "sha256": null,
+      "ssim": null,
+      "engine": null
+    }
+  },
+  "preserved_raster_elements": [],
+  "artifact_sha256": {},
+  "limitations": [],
+  "unresolved_errors": []
+}

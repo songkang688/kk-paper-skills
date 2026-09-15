@@ -44,7 +44,8 @@ curl -fsSL https://raw.githubusercontent.com/songkang688/kk-paper-skills/main/in
 | 章节初稿（CV 叙事） | `research-paper-writing` |
 | 润色、翻译、去 AI 味 | `scipilot-writing-skill` |
 | 实验结果图（从数据出图） | `scientific-visualization` |
-| 图片转可编辑 PPT 图形、复现架构图 | `kkimage-visio-ppt`（出 `.bas` 宏加 `.pptx`，复杂原图元素按硬触发条件保留裁图） |
+| 画论文架构/机制图 + 4K 主图与同版 PPT/Visio | `kkimage25-paper-figure`（未指范围默认 overall；外发 PNG+PPTX+VSDX+ZIP） |
+| 图片转可编辑 PPT 图形、复现已有架构图 | `kkimage-visio-ppt`（出 `.bas` 宏加 `.pptx`，复杂原图元素按硬触发条件保留裁图） |
 | LaTeX 编译与排版 | `latex-writer` |
 | 参考文献真假核验 | `cite-verify` |
 | 审稿：OpenReview 五人审 + 总评 | `reviewforge-openreview` |
@@ -57,7 +58,8 @@ curl -fsSL https://raw.githubusercontent.com/songkang688/kk-paper-skills/main/in
 | 回复审稿意见 | `nature-response` |
 | 选期刊 | `journal-match`（会议由 `paper-skill` venue 流程兜底） |
 | 袁老师风格起草/润色/中翻英/审稿回复 | `yfnskills`（22 篇语料建模，自带四条工作流，md+PDF 成对交付） |
-| 一键故事线升级加逐句润色 | `kkstoryline`（七步状态机流水线，双份意见、ToDoList、六路润色、三格式成稿） |
+| 一键故事线升级加逐句润色（默认） | `kkstoryline`（V1 七步：双份意见、ToDoList、六路润色、三格式成稿） |
+| 点名才走的故事线增强版 | `kkstoryline-v2`（V1 之上加近邻文献、故事线契约、独立审修、ZIP；没点名不走） |
 | 自动实验循环 | `auto-experiment`（THINK→EXECUTE→REFLECT，自己跑训练自己分析结果） |
 | 实验进度与 GPU 状态 | `experiment-status`、`gpu-monitor` |
 | 论文转组会 PPT | `nature-paper2ppt`（中文 PPTX 加讲稿备注） |
@@ -69,7 +71,7 @@ curl -fsSL https://raw.githubusercontent.com/songkang688/kk-paper-skills/main/in
 
 ## 技能互通
 
-各技能不是孤岛。`paragraph-compare-polish` 出最终润色版时按 polish-mode 的五段句卡契约和 11 条风格规则执行，`paper-version-compare` 选完主线要改稿时接润色模式，找创新点出的方案要写成章节时走写初稿流程。互通时各技能的铁律同时生效，冲突以更严格的一方为准。
+各技能不是孤岛。`paragraph-compare-polish` 出最终润色版时按 polish-mode 的五段句卡契约和 11 条风格规则执行，`paper-version-compare` 选完主线要改稿时接润色模式，找创新点出的方案要写成章节时走写初稿流程。方法与证据锁定后要出架构/机制图，走 `kkimage25-paper-figure`（4K 主图 + 同版 PPTX/VSDX），已有图只转可编辑仍走 `kkimage-visio-ppt`，实验曲线走 `scientific-visualization`。互通时各技能的铁律同时生效，冲突以更严格的一方为准。
 
 ## 找创新点模式
 
@@ -93,11 +95,11 @@ curl -fsSL https://raw.githubusercontent.com/songkang688/kk-paper-skills/main/in
 
 ## 自治工作流
 
-`yfnskills`（袁老师写作风格）和 `kkstoryline`（一键改稿流水线）是完整的自治工作流，路由只转发不拆解步骤。提到袁老师、袁非牛、yfn 就走 `yfnskills`，说跑 kkstoryline、一键改论文、故事线升级就走 `kkstoryline`。
+`yfnskills`（袁老师写作风格）和两条故事线是完整的自治工作流，路由只转发不拆解步骤。提到袁老师、袁非牛、yfn 就走 `yfnskills`。说跑 kkstoryline、一键改论文、故事线升级，**默认走 `kkstoryline`（V1）**。只有明确点名 kkstoryline-v2、KK Story V2、故事线 V2 才走 `kkstoryline-v2`。两套共存，V2 不替换 V1。
 
-即使你点名这两个 skill，也先经过 `kk-paper-router` 走一遍再转发，不直接进。因为附加约束和跨 skill 联动都写在路由层（如 kkstoryline 第 5 步注入 11 条语句风格、带 `paper_context` 吃透档案），绕过路由就丢失。两个 skill 内部各留了一句反向指针，万一被直接点名进入也会回看路由约束。
+即使你点名 yfnskills、kkstoryline 或 kkstoryline-v2，也先经过 `kk-paper-router` 再转发，不直接进。附加约束和跨 skill 联动都写在路由层（如第 5 步注入 11 条、带 `paper_context`），绕过就丢。各 skill 内部留了反向指针，被点名进入也会回看路由约束。
 
-kkstoryline 的工作目录必须带投稿短名和时间戳，建目录前先定 venue：`kkstoryline_work_ICASSP_20260831-0021/`。其他落盘报告同样规则，见路由 `references/output-naming.md`。`paper_context/<稿件名>/` 是跨轮次档案，目录不加时间戳，venue 写在 anchor 里。
+V1 工作目录必须带投稿短名和时间戳，建目录前先定 venue：`kkstoryline_work_ICASSP_20260831-0021/`。V2 用 `kkstoryline_v2_work_<稿件名>_<时间戳>/`，没给 venue 不阻塞。其他落盘报告同样规则，见路由 `references/output-naming.md`。`paper_context/<稿件名>/` 是跨轮次档案，目录不加时间戳，venue 写在 anchor 里。
 
 要不要往里注入本系统的语言标准，看该流水线自己有多厚，两者不一视同仁。`yfnskills` 不注入，它自带 80 条规则白名单和按章节量化的语言画像，是自成体系的作者风格，塞别的规则会打架。`kkstoryline` 注入第 5 步，它的润色标准卡流程厚但句子层面只有「更紧凑更专业更地道」一句空话，所以派发 6 个润色子 agent 时把 polish-mode 的 11 条语句风格作为判据写进 prompt，执行调 `scipilot-writing-skill` 并跑 writing_lint 自检。这条以 e) 条写在 `kkstoryline/SKILL.md` 第五节派发模板里，属本地增补，升级上游包后要重新加回。
 

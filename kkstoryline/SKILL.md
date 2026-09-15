@@ -1,9 +1,13 @@
 ---
 name: kkstoryline
-description: 论文故事线升级与逐句润色一键全流程流水线。当用户提供论文并要求"跑 kkstoryline / 一键改论文 / 故事线升级 + 逐句润色"时使用。父进程按七步状态机调度：预处理切分 → 确认投稿目标 → 双子 agent 修改意见 → ToDoList 与结构对比图 → 六子 agent 逐句润色 → 1-6全量汇总拼接与转PDF → 成稿三格式交付。支持断点续跑。
+description: >-
+  默认的论文故事线升级与逐句润色一键全流程（KK Story V1）。用户说跑 kkstoryline、一键改论文、
+  故事线升级、全文逐句润色流水线时用本 skill。七步：切分 → 定 venue → 双份意见 →
+  ToDoList → 六路逐句润色 → 汇总转 PDF → 成稿三格式。只有用户明确点名
+  kkstoryline-v2 / KK Story V2 / 故事线 V2 时才改走并列的 kkstoryline-v2，本 skill 不抢 V2。
 ---
 
-# kkstoryline v2 — 一键全流程（父进程调度版）
+# kkstoryline V1 — 一键全流程（默认）
 
 > **属于 kk-paper-skills 系统**：被直接点名进入时，**先完整读一遍
 > `kk-paper-router/SKILL.md` 的全局铁律再开跑**，这是闸门不是提醒。四条附加约束：
@@ -14,8 +18,9 @@ description: 论文故事线升级与逐句润色一键全流程流水线。当�
 > `kkstoryline_work_<venue>_<YYYYMMDD-HHMM>/`，先定 venue 再建目录；
 > ④ 每步验收通过就立刻把该步 md 转 PDF，不攒到第 7 步（见第一节末与第七步）。
 >
-> 本仓库内部不许跳过路由；只有完全没装 `kk-paper-router` 的独立部署，才按本文件
-> 自治执行。此段属本地增补，升级上游包后要加回。
+> 本目录是套件里的**默认故事线**。并列的 `kkstoryline-v2/` 是增强版，只有用户点名
+> V2 才走，二者共存、互不覆盖。本仓库内部不许跳过路由；只有完全没装
+> `kk-paper-router` 的独立部署，才按本文件自治执行。此段属本地增补，升级上游包后要加回。
 
 ## 一、执行模式
 

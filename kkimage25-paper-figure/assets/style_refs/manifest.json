@@ -1,0 +1,47 @@
+[
+  {
+    "id": "S01",
+    "file": "S01_splinegs_original.png",
+    "origin": "用户上传的 SplineGS 配色/布局参考截图",
+    "kind": "original_reference",
+    "technical_source": false,
+    "use_rule": "多层分区、机制展开、柔和色板；不复制算法与水印",
+    "sha256": "01e82aea261c69d5c7ad2988f6321658fc24bef54b248e6b150010f04af042fc"
+  },
+  {
+    "id": "S02",
+    "file": "S02_ross_original.png",
+    "origin": "用户上传的 ROSS 参考截图",
+    "kind": "original_reference",
+    "technical_source": false,
+    "use_rule": "横向主干、分支监督、token 队列、留白；不复制训练机制",
+    "sha256": "3af31bb9778d63a580de96372ba7f3b460b52127f35d9203b3086908b43a6345"
+  },
+  {
+    "id": "S03",
+    "file": "S03_overall_img25_style.png",
+    "origin": "本对话先前的 Overall 生成图",
+    "kind": "generated_style_only",
+    "technical_source": false,
+    "use_rule": "用户偏好的整体视觉；其中模块/损失并非可信技术来源",
+    "sha256": "695b63d461d6efe6b20eafc2affe7c30661879ebe88cd9bfb8e197dc0bec35e4"
+  },
+  {
+    "id": "S04",
+    "file": "S04_lora_img25_style.png",
+    "origin": "本对话先前的 LoRA 生成图",
+    "kind": "generated_style_only",
+    "technical_source": false,
+    "use_rule": "方向/幅值分区和权重图示；不得把箭头或公式当作事实",
+    "sha256": "5973cbadfafa9376940a36bc94bf18d1a77b6725775245b4b9dc46adcc7a971f"
+  },
+  {
+    "id": "S05",
+    "file": "S05_uptr_img25_style.png",
+    "origin": "本对话先前的 UPTR 生成图",
+    "kind": "generated_style_only",
+    "technical_source": false,
+    "use_rule": "局部细节框、细化阶段排布；其中四阶段等内容不可复用",
+    "sha256": "a2fca06671997940bf61e5ab0d3231bcd594adb97b2e25c68b70040a5a313d51"
+  }
+]
