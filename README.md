@@ -56,7 +56,8 @@ curl -fsSL https://raw.githubusercontent.com/songkang688/kk-paper-skills/main/in
 | 同段落多英文版本对比与润色推荐 | `paragraph-compare-polish` |
 | 论文多方案/多版本对比与主线抉择 | `paper-version-compare` |
 | 回复审稿意见 | `nature-response` |
-| 选期刊 | `journal-match`（会议由 `paper-skill` venue 流程兜底） |
+| 选期刊 | `journal-match`（还没定投哪时会议由 `paper-skill` venue 流程兜底） |
+| 已有 TeX 迁到另一会议官方模板 | `paper-conference-migration`（联网核要求、保护研究内容、交付 ZIP+PDF） |
 | 袁老师风格起草/润色/中翻英/审稿回复 | `yfnskills`（22 篇语料建模，自带四条工作流，md+PDF 成对交付） |
 | 一键故事线升级加逐句润色（默认） | `kkstoryline`（V1 七步：双份意见、ToDoList、六路润色、三格式成稿） |
 | 点名才走的故事线增强版 | `kkstoryline-v2`（V1 之上加近邻文献、故事线契约、独立审修、ZIP；没点名不走） |
@@ -71,7 +72,7 @@ curl -fsSL https://raw.githubusercontent.com/songkang688/kk-paper-skills/main/in
 
 ## 技能互通
 
-各技能不是孤岛。`paragraph-compare-polish` 出最终润色版时按 polish-mode 的五段句卡契约和 11 条风格规则执行，`paper-version-compare` 选完主线要改稿时接润色模式，找创新点出的方案要写成章节时走写初稿流程。方法与证据锁定后要出架构/机制图，走 `kkimage25-paper-figure`（4K 主图 + 同版 PPTX/VSDX），已有图只转可编辑仍走 `kkimage-visio-ppt`，实验曲线走 `scientific-visualization`。互通时各技能的铁律同时生效，冲突以更严格的一方为准。
+各技能不是孤岛。`paragraph-compare-polish` 出最终润色版时按 polish-mode 的五段句卡契约和 11 条风格规则执行，`paper-version-compare` 选完主线要改稿时接润色模式，找创新点出的方案要写成章节时走写初稿流程。方法与证据锁定后要出架构/机制图，走 `kkimage25-paper-figure`（4K 主图 + 同版 PPTX/VSDX），已有图只转可编辑仍走 `kkimage-visio-ppt`，实验曲线走 `scientific-visualization`。已定目标会、要把现有 TeX 迁到官方模板，走 `paper-conference-migration`，不在迁移里顺手润色或改故事。互通时各技能的铁律同时生效，冲突以更严格的一方为准。
 
 ## 找创新点模式
 

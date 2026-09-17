@@ -26,6 +26,7 @@
 | yfnskills 任务夹 | 在它自己的 `polish-vN/` 等名字前加同一套前缀，或把整个任务夹放进 `yfn_<venue>_<YYYYMMDD-HHMM>/` |
 | 已有图转可编辑 | `figures_<venue或主题>_<YYYYMMDD-HHMM>/` |
 | 论文科研图全流程（Image2.5） | `figures25_<venue或主题>_<YYYYMMDD-HHMM>/`，外发 ZIP+PNG+PPTX+VSDX |
+| 会议模板迁移 / 转投 | `migrate_<目标venue>_<YYYYMMDD-HHMM>/`，外发源码 ZIP + PDF + 审查记录 |
 
 ## 公共资产 vs 投稿产物（划分原则）
 

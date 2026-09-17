@@ -15,7 +15,7 @@ description: >-
   （V1）七步流水线**；只有用户明确点名 kkstoryline-v2 / KK Story V2 / 故事线 V2
   才转 `kkstoryline-v2`。Use when the user mentions 论文, paper, manuscript,
   审稿, 评审, 润色, 翻译论文, 写初稿, 终检, 最终审查, 一致性检查, 查引用, rebuttal,
-  投稿, 选期刊, 找创新点, 选题, 研究缺口, 袁老师风格, kkstoryline, kkstoryline-v2,
+  投稿, 选期刊, 转投, 换会议模板, 模板迁移, 找创新点, 选题, 研究缺口, 袁老师风格, kkstoryline, kkstoryline-v2,
   故事线 V2, 一键改论文,
   故事线, 跑实验, 训练, GPU, 论文转PPT, 组会汇报, 研究进展, 画图, 画论文图,
   画架构图, 整体架构图, Image2.5, 科研图全流程, 图转PPT, 图转Visio,
@@ -45,7 +45,7 @@ description: >-
 | 找创新点 / 选题 / 找研究缺口 / 想 idea | 读 [references/ideation-mode.md](references/ideation-mode.md)，先学近两年顶会顶刊 100 篇，`research-gap` 找缺口，发散出候选后 `topic-framing` 收敛选 3，要代码时交付完整可训练 py 并对齐用户参考实现 |
 | 读这篇论文 / 翻译论文 / 中英对照精读 | `nature-reader`。**这里指读懂别人的论文。若用户是要把自己的中文稿翻成英文投稿，走润色模式的中译英；点名袁老师风格的走 `yfnskills`** |
 | 找文献 / 检索相关工作 | `lit-search`，顶会论文优先 `conf-search` |
-| 开新稿 / 搭框架 / 模板 / 真假与 XX 占位 / 投稿打包 | `paper-skill` |
+| 开新稿 / 搭框架 / 真假与 XX 占位 / 投稿打包 | `paper-skill`。**已有完整 TeX 要换到另一会议官方模板，不走这里，走 `paper-conference-migration`** |
 | 写初稿 / 写或改章节 | 【写初稿模式】见下。**根据已有论文来写的，先复用 `paper_context`，写句子时就要守 11 条风格，不是写完再另说要不要润色** |
 | 用袁老师风格写 / 改 / 中翻英 / 审阅把关挑毛病 / 回复审稿（提到袁老师、袁非牛、yfn） | `yfnskills` 整条接管：接稿问诊后按其内部四条工作流走（整篇初稿、润色、中翻英、rebuttal），交付 md+PDF 成对。**语句与写作规则用 yfnskills 自己那套**（不注入 11 条，冲突时以 yfnskills 为准），**但润色交付形制与 story 一致、缺一不可**：导师口吻意见书 + 逐句五段句卡对照（改前/改后/改前翻译/改后翻译/为什么改，全覆盖不合并）+ 完整改后终稿 final（`revised/` tex+pdf）。**交付层规则一律以本路由为准**（目录 `yfn_<venue>_<时间戳>/`、落盘即转带封面 PDF、复用 `paper_context`、rebuttal 先读 `paper_reviews/`），事实性红线两边一致 |
 | 跑 kkstoryline / 一键改论文 / 故事线升级加逐句润色 | **默认 `kkstoryline`（V1）**，七步流水线自治执行。**先定 venue 再建目录** `kkstoryline_work_<venue>_<YYYYMMDD-HHMM>/`（例 `kkstoryline_work_ICASSP_20260831-0021`），然后切分、双份意见、ToDoList、六路逐句润色、汇总、三格式成稿。路由不拆解其步骤。**第 5 步逐句润色必须注入** polish-mode 的 11 条语句风格，润色调 `scipilot-writing-skill` 并跑 writing_lint。基础提取先查 `paper_context/<稿件名>/` 复用、缺才补建到那里（跨投稿跨 skill 共用），不重复转换。**没点 V2 不准走 `kkstoryline-v2`** |
@@ -62,10 +62,11 @@ description: >-
 | 画实验结果图 / 消融图 | `scientific-visualization`，从数据出图。**禁止用图像模型伪造曲线或实验照片** |
 | 画论文架构图 / overall / 模块图 / LoRA 图 / Image2.5 优化科研图 / 要 4K 主图加 PPT 和 Visio | `kkimage25-paper-figure`：材料与事实锁定 → 参考风格 → 实际生图并校正唯一 4K 主图 → 内置 `kkimage-visio-ppt` 转同版 PPTX+VSDX → 渲染核验 → 白名单 ZIP。**未指范围默认画一张 overall**，不擅自扩成套装。启动带上 `paper_context`，模块名、图注、术语从档案取，不靠参考图当技术事实。产物落 `figures25_<venue或主题>_<YYYYMMDD-HHMM>/`。P3 转文件传 `parent_routed=true, caller=kkimage25-paper-figure, stage=convert-only`，禁止回环。写初稿/kkstoryline 在方法与证据锁定后、终稿编译前可按需调用，不重跑改稿流水线 |
 | 把这张已有图做成可编辑的 / 图转 PPT 形状 / 复现论文里的现成架构图 / 图转 VBA | `kkimage-visio-ppt`：图片重建成可编辑 Office Shapes，出 `.bas` 宏加 `.pptx`，照它的硬触发条件把复杂原图元素保留为裁图。**只做「已有图片 → 可编辑图形」**——从零画论文图走 `kkimage25-paper-figure`，从数据画图走 `scientific-visualization`。重建自己论文的图时先读 `paper_context` 里的图注与模块名，不靠看图猜；图与正文不一致要报出来。产物落 `figures_<venue或主题>_<YYYYMMDD-HHMM>/` |
-| LaTeX 编译报错 / 公式排版 | `latex-writer` |
+| LaTeX 编译报错 / 公式排版 | `latex-writer`。**整篇换会议模板不是编译修补，走 `paper-conference-migration`** |
 | 查参考文献真假 | `cite-verify` |
 | 回复审稿意见 / rebuttal / 修回信 | `nature-response`。启动时带上吃透档案，本地 `paper_reviews/` 里有模拟审稿报告的一并读入，把模拟审出的问题提前挡在回复里。点名袁老师风格的走 `yfnskills` 的 rebuttal_workflow |
-| 选会选刊 | 期刊用 `journal-match`（按范围与影响力匹配并出报告）。会议没有专职 skill，走 `paper-skill` 的 venue 匹配流程，必要时联网查官方 CFP 与截稿 |
+| 选会选刊 | 期刊用 `journal-match`（按范围与影响力匹配并出报告）。还没定投哪、只是匹配候选时，会议也先走 `paper-skill` 的 venue 流程并核对官方 CFP。**已经定了目标会、要把现有 TeX 迁过去，走下一行** |
+| 转投 / 换会议模板 / 模板迁移 / 把稿子迁到 XX 官方模板 / 换届格式适配 | `paper-conference-migration`：原 TeX 包 + 目标官方模板 + 会议名和年份。联网核对本年该 track/阶段的作者指南，忠实换 class/宏/作者块/引用样式，保护实验数据与论述，约半页内纯排版可自主，再大先给方案等确认。交付源码 ZIP + 可预览 PDF + 审查记录。启动带 `paper_context`，产物落 `migrate_<目标venue>_<YYYYMMDD-HHMM>/`，不覆盖原稿。不润色、不改故事、不代投稿；迁完要改内容再接 polish / kkstoryline，迁完只是编译失败再接 `latex-writer` |
 
 <!-- BEGIN KKIMAGE25_PAPER_FIGURE -->
 ### 科研图一体化：Image2.5 + 配套可编辑文件
@@ -160,7 +161,8 @@ description: >-
   要改稿时接润色模式；ideation 出的方案要写成章节时走写初稿模式；写初稿或
   `kkstoryline` 在方法、证据、术语锁定后、终稿编译前要出架构/机制图时，接
   `kkimage25-paper-figure`，不重跑改稿步骤。`kkimage25-paper-figure` 转文件阶段
-  只调内置 visio-ppt 子流程，禁止再经路由从零画图。
+  只调内置 visio-ppt 子流程，禁止再经路由从零画图。已定新会议、要换官方模板时接
+  `paper-conference-migration`，迁完若还要改论述再接润色或故事线。
   互通时各 skill 的铁律同时生效，冲突时以更严格的一方为准。
 - **自治工作流的注入规则**：`yfnskills`、`kkstoryline`（V1）与 `kkstoryline-v2`
   都是完整流水线，路由不拆解其步骤，但要不要注入本系统的语言标准，按该流水线

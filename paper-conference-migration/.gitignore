@@ -1,0 +1,33 @@
+# Local tests and audit outputs (never manuscript content in this repository)
+.test-artifacts/
+audit/
+original/
+migrated/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local credentials, editor and operating-system files
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Manuscripts, archives, and TeX build outputs are not part of the skill
+*.zip
+*.pdf
+*.tex
+*.bib
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz

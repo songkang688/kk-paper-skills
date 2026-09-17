@@ -1,0 +1,2 @@
+upstream: https://github.com/ChengxiSHE/paper-conference-migration.git
+cloned: 2026-09-17
