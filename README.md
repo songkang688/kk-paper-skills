@@ -1,120 +1,91 @@
 # kk-paper-skills
 
-写 AI/CV 论文的整套本地 Agent Skills，含一个总路由。装好之后不用记 skill 名，直接说要干什么，`kk-paper-router` 会转发到对应技能。
+写 AI/CV 与深度学习论文的整套全链路 Agent Skills 工作台（共 **70 个技能**，含唯一总路由 `kk-paper-router`）。覆盖**创新点调研专项（Top-10 顶会立意引擎 + 10 轮通用流程总控）、文献精读、初稿写作、故事线升级、分层权威审稿、科研画图、LaTeX 模板迁移、实验监控与 Rebuttal**。
 
-## 使用方法
+---
 
-在论文项目里对 Agent 说这一句即可（把仓库地址带上）：
+## 安装与使用（支持一键全局 / 项目局部双模式）
 
-去远程 github 帮我拉取 kk-paper-skills 到本地并安装局部 skills https://github.com/songkang688/kk-paper-skills
+### 方式 A：一键装到本机全局（推荐，所有项目直接通用）
 
-Agent 会按 [docs/install.md](docs/install.md) 把仓库拉到当前项目、装成项目级 skills，并写好配置：以后每次工作都先执行 `kk-paper-router`。Git 命令对照见 [docs/git.md](docs/git.md)。
+```bash
+git clone https://github.com/songkang688/kk-paper-skills.git
+cd kk-paper-skills
+bash install.sh --global
+```
 
-不想经过 Agent 时，在论文项目根目录自己跑：
+装完会自动同步到本机全部主流 AI 客户端的全局技能目录：
+- `~/.agents/skills/`（通用 Agent / Cursor / Codex）
+- `~/.cursor/skills/`（Cursor）
+- `~/.codex/skills/`（Codex）
+- `~/.claude/skills/`（Claude Code）
+- `~/.gemini/config/skills/`（Antigravity）
+
+### 方式 B：装到某个具体论文项目内部（局部安装，方便随仓库分享）
+
+在论文项目根目录执行：
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/songkang688/kk-paper-skills/main/install.sh | bash
 ```
 
-装完项目里会有：
+或在论文项目里对 Agent 说：`去远程 github 帮我拉取 kk-paper-skills 到本地并安装局部 skills https://github.com/songkang688/kk-paper-skills`。项目局部和本机全局可以并存。
 
-- `.agents/skills/`：Cursor 与 Codex 都扫这里
-- `.claude/skills/`：给 Claude Code 的同名软链
-- `.cursor/rules/kk-paper-router.mdc`：Cursor 每个会话都先走路由
-- `AGENTS.md` / `CLAUDE.md`：Codex 与 Claude Code 开跑前也会先走路由
+---
 
-不要只链到 `~/.cursor/skills`。那是本机全局，Cloud Agent 和别人克隆你的论文项目时看不见。
+## 核心升级亮点（最新三大交互准则）
 
-更新再说「帮我更新 kk-paper-skills」，或在论文项目里重跑上面那条 `install.sh`。
+1. **故事线升级启动前强制征求同意**：调用 `kkstoryline`（V1）或 `kkstoryline-v2`（V2）前，因全流程工作量庞大，Agent **必须先向用户汇报需要多少步、预计耗时多久，并明确询问是否继续**，只有获得同意后才建目录开跑。
+2. **审稿方式默认单发最权威主审（取消默认 5 路审稿团轰炸）**：一说审稿，默认直接执行 **【审稿方式一】**（会议稿用 `reviewforge-openreview` OpenReview 官方口径精审；期刊稿用 `academic-paper-reviewer` 主编+同行精审）；审完后主动追问是否继续 **【审稿方式二】**（`aaai-review-simulator` / `paper-redteam` 红队致命伤挑刺）或从其他专项维度加审。只有明确要求时才开五路审稿团。
+3. **新增独立分栏「创新点调研」专项**：内置全网精选前十名顶会立意 Skills + `innovation-prompt-architect` 10 轮通用全流程总控 + 三道防撞车/反拼接守门。默认先用排名 **#1 最强王牌 `idea-spark`** 出首轮精品方案，做完后主动列出其余关联主力 Skills 与「按完整流程连出 10 套不撞车方案」菜单供自由勾选。
 
-本机还想留一份全局副本时，另外链到 `~/.agents/skills/`（Cursor / Codex 用户级）。项目局部和全局可以并存，干活以当前项目里的为准。
+---
 
 ## 技能一览
 
 ![KK Paper Skills 技能一览](docs/skill-overview.png)
 
-| 干什么 | 技能 |
-|---|---|
-| 总路由，判定意图并转发 | `kk-paper-router` |
-| 找研究缺口（多维趋势分析） | `research-gap` |
-| 模糊想法收敛成可研究选题 | `topic-framing` |
-| 读论文、中英对照翻译 | `nature-reader` |
-| 找文献 | `lit-search`，顶会论文用 `conf-search` |
-| 框架、模板、防造假占位 | `paper-skill` |
-| 章节初稿（CV 叙事） | `research-paper-writing` |
-| 润色、翻译、去 AI 味 | `scipilot-writing-skill` |
-| 实验结果图（从数据出图） | `scientific-visualization` |
-| 画论文架构/机制图 + 4K 主图与同版 PPT/Visio | `kkimage25-paper-figure`（未指范围默认 overall；外发 PNG+PPTX+VSDX+ZIP） |
-| 图片转可编辑 PPT 图形、复现已有架构图 | `kkimage-visio-ppt`（出 `.bas` 宏加 `.pptx`，复杂原图元素按硬触发条件保留裁图） |
-| LaTeX 编译与排版 | `latex-writer` |
-| 参考文献真假核验 | `cite-verify` |
-| 审稿：OpenReview 五人审 + 总评 | `reviewforge-openreview` |
-| 审稿：会议向交叉验证 | `aaai-review-simulator` |
-| 审稿：期刊向 + 魔鬼代言人 | `academic-paper-reviewer` |
-| 审稿：逐维打分 | `scholar-evaluation` |
-| 审稿：8 维雷达图 | `peer-review` |
-| 同段落多英文版本对比与润色推荐 | `paragraph-compare-polish` |
-| 论文多方案/多版本对比与主线抉择 | `paper-version-compare` |
-| 回复审稿意见 | `nature-response` |
-| 选期刊 | `journal-match`（还没定投哪时会议由 `paper-skill` venue 流程兜底） |
-| 已有 TeX 迁到另一会议官方模板 | `paper-conference-migration`（联网核要求、保护研究内容、交付 ZIP+PDF） |
-| 袁老师风格起草/润色/中翻英/审稿回复 | `yfnskills`（22 篇语料建模，自带四条工作流，md+PDF 成对交付） |
-| 一键故事线升级加逐句润色（默认） | `kkstoryline`（V1 七步：双份意见、ToDoList、六路润色、三格式成稿） |
-| 点名才走的故事线增强版 | `kkstoryline-v2`（V1 之上加近邻文献、故事线契约、独立审修、ZIP；没点名不走） |
-| 自动实验循环 | `auto-experiment`（THINK→EXECUTE→REFLECT，自己跑训练自己分析结果） |
-| 实验进度与 GPU 状态 | `experiment-status`、`gpu-monitor` |
-| 论文转组会 PPT | `nature-paper2ppt`（中文 PPTX 加讲稿备注） |
-| 研究进展汇报 | `progress-report`（读实验日志出结构化报告） |
+### 一、创新点调研专项（独立分栏 · 默认最强单点先行 + 关联菜单 / 10 套全流程）
 
-## 接稿吃透模式
+| 角色 / 排位 | 技能名 | 核心破局视角 / 作用 |
+|---|---|---|
+| **总路由** | `kk-paper-router` | 唯一入口，自动识别意图并套用全部铁律与交互门禁 |
+| **10轮全流程总控** | `innovation-prompt-architect` | 先扫描全网 8 大可改结构位点（默认网络结构创新），生成项目专属提示词并调度 10 大 Skills 连出 10 套完整代码方案 |
+| **#1 默认最强首选** | `idea-spark` / `idea-01-oral-patterns` | 微软 ResearchStudio：1,947 篇顶会 Oral 提炼 15 大母模式 + 31 张子模式卡 + 反模式防火墙 |
+| **#2 单核极简扇出** | `aris-idea-creator` / `idea-02-aris-lens` | 上交 ARIS：五维分析透镜并行扇出 + 单核极简铁律（严禁加补丁凑新意） |
+| **#3 四缺口严密链** | `ccf-idea-optimizer` / `idea-03-ccfa-gap-chain` | CCFA-Skills：四大根本能力缺口诊断 + `Problem→Gap→Insight→Method→Evidence` 救活想法 |
+| **#4 错例剥洋葱** | `idea-04-failure-peeling` | 从具体失效错例连剥三层直达源码崩溃算子 + 顶会方法三要素 + 受控张量单测 |
+| **#5 隐性约束松弛** | `idea-05-constraint-relax` | DeepScientist 思路：把基线算子写成受约束数学特例，精准松弛最伤任务的 1 条假设 |
+| **#6 TRIZ 矛盾消解** | `idea-06-triz-contradiction` | 用尺度/轴向/统计分离结构性消解「高精度 vs 低耗时显存」工程矛盾 |
+| **#7 谱系分层推演** | `light-idea` / `idea-07-genealogy-delta` | Light-Science：方法谱系树 + Moonshot 冲刺 / Solid 稳妥 / Safe 保底三档分层 |
+| **#8 跨表征域变换** | `creative-thinking-for-research` / `idea-08-domain-transform` | 8 大创造力框架 + 频域相幅/正交补空间/图谱扩散/微分不变量坐标变换 |
+| **#9 跨学科算子碰撞** | `hypothesis-generation` / `scientific-brainstorming` / `idea-09-science-collider` | 科学假设证伪 + 除法增益/卡尔曼共轭精度/最优传输/近端展开等第一性原理算子 |
+| **#10 顶会基因重组** | `paper-insight` / `idea-mining` / `idea-10-gene-recombine` | 拆解近两年顶会论文「核心算子+成立前提+崩溃边界」基因，内生重推导单算子 |
+| **概念严审与防撞车** | `scoop-check`、`aris-novelty-check`、`gate-anti-collision`、`gate-reframing-story`、`ccf-idea-reviewer`、`idea-quality`、`aris-kill-argument`、`gate-reviewer2-check`、`aris-research-refine`、`brainstorming-research-ideas`、`research-gap`、`topic-framing` | 本地+顶会双层查重、反 A+B 缝合怪、纯概念期打分（不扣实验分）、200 字致命拒稿自辩、等参数退化核验与宏观缺口收敛 |
 
-第一次给路由一篇论文或代码包，它会先建档吃透再干活：锚定基准文件绝对路径，全文精读后把结构树、贡献声明、方法核心、实验设置、数值表、图表清单、术语表落盘到 `paper_context/<稿件名>/`，代码包另出模块地图并把禁改组件单独标注，最后用几句话向你汇报理解。之后所有模式（润色、审稿、终检、对比、rebuttal）启动都带上基准稿和档案路径，派子 agent 时路径写进 prompt，一切改动以这篇论文为核心。给了新版本就更新档案，旧版作废。
+### 二、文献检索、写作、改稿、审稿、画图与投稿收尾
 
-## 技能互通
+| 分栏 | 技能名 | 干什么 |
+|---|---|---|
+| **文献检索与精读** | `conf-search`、`lit-search`、`nature-reader` | 顶会顶刊检索、中英对照精读翻译 |
+| **写作与排版** | `paper-skill`、`research-paper-writing`、`research-paper-writing-pengsida`、`anti-defensive-writing`、`scipilot-writing-skill`、`latex-writer` | 框架与防造假占位、CV/ML 叙事、彭思达方法论、反防御性写作、逐句五段句卡润色、LaTeX 排版 |
+| **故事线与版本改稿** | `kkstoryline`（V1，**启动前先报步数耗时并征得同意**）、`kkstoryline-v2`（V2，点名+同意）、`yfnskills`、`paragraph-compare-polish`、`paper-version-compare` | 故事线升级与全篇逐句精修、袁非牛老师风格工作流、同段多版对比、多方案主线 PK |
+| **分层权威审稿** | **方式一（默认）**：`reviewforge-openreview`（会议）/ `academic-paper-reviewer`（期刊）<br>**方式二（追问）**：`aaai-review-simulator`、`paper-redteam`<br>**专项加审**：`scholar-evaluation`、`peer-review` | 默认单发权威主审不繁琐；审完追问是否进入方式二红队致命挑刺或其他维度加审，按需才开五路审稿团 |
+| **科研画图与转图形** | `kkimage25-paper-figure`、`kkimage-visio-ppt`、`scientific-visualization` | 4K 科研架构图 + 同版 PPTX/VSDX、已有图转可编辑 Office 形状、实验数据曲线图 |
+| **实验闭环** | `auto-experiment`、`experiment-status`、`gpu-monitor` | 自动实验循环、训练进度追踪与 GPU 空闲监控 |
+| **投稿审计与收尾** | `cite-verify`、`aris-citation-audit`、`aris-paper-claim-audit`、`aris-rebuttal`、`nature-response`、`journal-match`、`paper-conference-migration`、`nature-paper2ppt`、`progress-report` | 三层引用核验、数值对齐审计、Rebuttal 撰写与审计、选刊、官方模板迁移、组会 PPT 与进展汇报 |
 
-各技能不是孤岛。`paragraph-compare-polish` 出最终润色版时按 polish-mode 的五段句卡契约和 11 条风格规则执行，`paper-version-compare` 选完主线要改稿时接润色模式，找创新点出的方案要写成章节时走写初稿流程。方法与证据锁定后要出架构/机制图，走 `kkimage25-paper-figure`（4K 主图 + 同版 PPTX/VSDX），已有图只转可编辑仍走 `kkimage-visio-ppt`，实验曲线走 `scientific-visualization`。已定目标会、要把现有 TeX 迁到官方模板，走 `paper-conference-migration`，不在迁移里顺手润色或改故事。互通时各技能的铁律同时生效，冲突以更严格的一方为准。
+---
 
-## 找创新点模式
+## 常用工作模式简述
 
-对路由说找创新点或选题，它会走五步：先用 `conf-search` 和 `lit-search` 学近两年顶会顶刊论文（默认 100 篇，逐篇短卡落盘），再用 `research-gap` 出缺口报告并列做烂清单，然后不设边界发散候选思路，按创新性、可行性、故事性、审稿风险收敛选出 3 个并用 `topic-framing` 定成可研究的题目。要代码时每个方案交付一份完整可直接训练的 py 文件，核心组件与用户提供的参考实现逐行一致，写完独立检查 3 遍（逐行 diff、语法导入、训练闭环走查）。
-
-## 审稿模式
-
-对路由说审稿，它会并行派发 5 个子 agent（reviewforge、aaai、期刊团、scholar-eval、peer-review），各自独立出报告，落盘到 `paper_reviews/<venue>_<时间>/` 五个文件，父进程汇总共识、分歧和 P0/P1/P2 清单写入 `00-final-verdict.md`。
-
-## 润色模式
-
-对路由说润色，它会先按段落再按句子拆分，每句独立跑一遍 `scipilot-writing-skill`，最后逐句汇总成五段句卡对照：改前、改后、改前翻译、改后翻译、为什么改（改前/改后纯英文，三项中文说明用中文），拼完再通读做合并复审，并出一份完整改后终稿。不超过两段直接在对话里给，超过两段落盘为 `polish_reports/<venue>_<时间>-润色对照.md` 并转带封面的美观 PDF。
-
-## 终检模式
-
-对路由说发表前最终审查，它会跑一次十步全面体检：全局一致性、逐句语言体检（语法、时态、拼写、用词、句长、lint）、标点与微排版（中英文标点、连字符与破折号、数字单位空格、缩写标点）、数学公式与符号、图表细节（编号、图注自足、三线表、有效数字、色盲可读）、引用与参考文献双向核对、数值一致与占位符清零、格式合规（联网抓官方模板，实测页数、字体嵌入、匿名处理）、投稿材料与元数据（含 PDF 属性泄匿名检查），最后输出体检总表和按 P0/P1/P2 分级的问题清单，每条带位置、原文、建议改法。
-
-## 写作固定顺序
-
-`paper-skill` 定真假 → `research-paper-writing` 写故事 → `scipilot-writing-skill` 润表达。审稿与写作不混在同一轮。
-
-## 自治工作流
-
-`yfnskills`（袁老师写作风格）和两条故事线是完整的自治工作流，路由只转发不拆解步骤。提到袁老师、袁非牛、yfn 就走 `yfnskills`。说跑 kkstoryline、一键改论文、故事线升级，**默认走 `kkstoryline`（V1）**。只有明确点名 kkstoryline-v2、KK Story V2、故事线 V2 才走 `kkstoryline-v2`。两套共存，V2 不替换 V1。
-
-即使你点名 yfnskills、kkstoryline 或 kkstoryline-v2，也先经过 `kk-paper-router` 再转发，不直接进。附加约束和跨 skill 联动都写在路由层（如第 5 步注入 11 条、带 `paper_context`），绕过就丢。各 skill 内部留了反向指针，被点名进入也会回看路由约束。
-
-V1 工作目录必须带投稿短名和时间戳，建目录前先定 venue：`kkstoryline_work_ICASSP_20260831-0021/`。V2 用 `kkstoryline_v2_work_<稿件名>_<时间戳>/`，没给 venue 不阻塞。其他落盘报告同样规则，见路由 `references/output-naming.md`。`paper_context/<稿件名>/` 是跨轮次档案，目录不加时间戳，venue 写在 anchor 里。
-
-要不要往里注入本系统的语言标准，看该流水线自己有多厚，两者不一视同仁。`yfnskills` 不注入，它自带 80 条规则白名单和按章节量化的语言画像，是自成体系的作者风格，塞别的规则会打架。`kkstoryline` 注入第 5 步，它的润色标准卡流程厚但句子层面只有「更紧凑更专业更地道」一句空话，所以派发 6 个润色子 agent 时把 polish-mode 的 11 条语句风格作为判据写进 prompt，执行调 `scipilot-writing-skill` 并跑 writing_lint 自检。这条以 e) 条写在 `kkstoryline/SKILL.md` 第五节派发模板里，属本地增补，升级上游包后要重新加回。
-
-两者都依赖 `md2pdf.py` 出 PDF，换机器先跑 `python md2pdf.py --check`。
-
-## 实验模式
-
-对路由说跑实验、训练怎么样了、GPU 空不空，分别走 `auto-experiment`、`experiment-status`、`gpu-monitor`。与论文系统的衔接是双向的：找创新点模式交付的可训练代码就是实验对象，启动前没有 `PROJECT_BRIEF.md` 就从选中的方案生成一份让你确认；实验跑完 `MEMORY_LOG.md` 里的结果回流当写作数值底本，稿里每个数字都要能回指到一条实验记录。禁改组件（如 LoRA 定义）在实验迭代里同样不许动。
-
-## 外部依赖技能
-
-路由还会调用少量不随本仓库分发的本机技能，新机器上没有时对应环节降级但不阻断：接稿吃透的 PDF 转文本用 `pdf-to-md` / `pdf-to-tex`（缺了改用 pymupdf 直转），找创新点的单篇精读用 `paper-analyze`（缺了由父进程直接精读），特定项目稿件的事实核对叠加对应项目技能（如 `zerosmoke`）。
+- **接稿吃透模式**：首次给出论文或代码包时，先全量建档落盘至 `paper_context/<稿件名>/`（结构树、数值表、术语表、代码地图与禁改组件清单），后续所有模式跨轮复用不重复解析。
+- **创新点调研模式**：默认先用 #1 `idea-spark` + 守门三件套交付首轮最强方案，随后给出其余前十名关联技能与 `innovation-prompt-architect` 10 套全流程菜单供勾选；涉及代码只跑后台快速自检，不替你跑耗时全量训练。
+- **审稿模式**：默认跑方式一权威单发精审（MD + 带封面 PDF），完成后主动询问是否追跑方式二红队致命挑刺或其他专项维度。
+- **故事线升级模式**：调用 `kkstoryline` / `kkstoryline-v2` 前强制先报步骤数与预计耗时并征得用户同意，同意后全自动推进至多格式终稿。
+- **终检与润色模式**：润色强制逐句输出五段句卡对照（改前/改后纯英文 + 改前翻译/改后翻译/为什么改中文）并转精美 PDF；发表前终检覆盖十步全面体检与 P0/P1/P2 清单。
 
 ## 说明
 
-- 各技能保留原作者的 LICENSE 与出处，见各目录。
-- 所有审稿输出为非官方自检，不代表任何会议或期刊，也不预测真实中稿。
+- 各技能保留原作者的 LICENSE 与出处，详见对应子目录。
+- 所有审稿输出均为非官方模拟自检，不代表任何会议或期刊官方意见。

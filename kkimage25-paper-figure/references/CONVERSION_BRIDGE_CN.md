@@ -37,7 +37,11 @@
 
 本包基本后端支持：矩形/圆角矩形、椭圆、文本、折线连接、polygon/freeform、局部栅格嵌入；统一填色/线宽/虚实线/字体/对齐。对复杂渐变、曲线或特殊形状，可把它分解为更多简单原生图元，或使用原生 Office 高级 API。不要把不支持的效果静默扁平化为整张图。
 
-PPTX 的核心结构由 shape/text/connector 对象构成。VSDX 是带 page/shape/relationship 数据的原生 OPC 包，不是 SVG 改名。连接端点应与实际节点绑定；检查节点移动时端点是否保持连接，复杂手工转折在不同编辑器中可能需要再调整，不承诺自动路由完全一致。
+PPTX 的核心结构由 shape/text/connector 对象构成。写出后必须再跑 `finalize_pptx`：补齐 `docProps/app.xml`、`custom.xml` 与根 Relationships，并写入 `KK25CompatibilityRewrite`。没有这一步的 PPTX 不得交付。
+
+VSDX 是带 page/shape/relationship 数据的原生 OPC 包，不是 SVG 改名。除 `document.xml` / `pages.xml` / `pageN.xml` 外，还必须有 `visio/windows.xml`、`docProps/app.xml`、`docProps/custom.xml`，以及根关系（document/core/app/custom）和 document 关系（pages/windows）。写出后必须再跑 `finalize_vsdx` 并 `inspect_vsdx`，缺部件或关系一律失败。
+
+多张图用同一组清单一次写出：一个 PPTX 的 N 页，一个 VSDX 的 N 个画布，页序与图序一致。连接端点应与实际节点绑定；检查节点移动时端点是否保持连接，复杂手工转折在不同编辑器中可能需要再调整，不承诺自动路由完全一致。
 
 ## 骨架与精修
 

@@ -1,4 +1,4 @@
-# KKImage2.5 科研图全流程 · v1.0.0
+# KKImage2.5 科研图全流程 · v1.1.0
 
 你以后只需要提供论文、代码或技术描述，再说明画什么。未指定范围，就画 overall。每张图只交付一张优化后的 4K 主图，以及与这张主图对应的 PPTX、原生 VSDX，最后一个 ZIP。不会再附另一张“工程版/技术版”。
 
@@ -16,9 +16,9 @@
 
 多图：
 
-> 调用 kkimage25-paper-figure，绘制 Overall、LoRA、UPTR 三张，统一风格。每张只有一套最终 PNG/PPTX/VSDX，总 ZIP。
+> 调用 kkimage25-paper-figure，绘制 Overall、LoRA、UPTR 三张，统一风格。三张 PNG，一个三页 PPTX，一个三画布 VSDX，总 ZIP。
 
-多图默认每图一个单页 PPTX 和一个单画布 VSDX。用户明确要求“三页 PPT / 三画布 Visio”时按该要求合并，不自行输出第二套重复文件。
+多图默认合成一份：N 张 PNG + 一个 N 页 PPTX + 一个 N 画布 VSDX，页序与图序一致。不要再各交 N 个单页 Office 文件。PPTX 必须经过兼容性重写，VSDX 必须带齐标准文档属性、窗口部件和 Relationships。
 
 ## 接入原有 kk 流程
 

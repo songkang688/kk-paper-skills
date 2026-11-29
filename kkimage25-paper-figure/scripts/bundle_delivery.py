@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""只打包通过验收的唯一三文件；没有跳过 QA 的公开选项。"""
+"""只打包通过验收的交付文件（N 张 PNG + 1 PPTX + 1 VSDX）；没有跳过 QA 的公开选项。"""
 from __future__ import annotations
 import argparse
 import os

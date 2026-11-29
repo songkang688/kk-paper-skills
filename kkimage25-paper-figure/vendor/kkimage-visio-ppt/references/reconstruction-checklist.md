@@ -4,6 +4,7 @@ Use this checklist before returning VBA code. If an item fails, revise the code 
 
 ## Canvas
 
+- N source images produce one deck with N slides (or one Visio file with N pages). Do not emit one file per image.
 - Target host is PowerPoint, Excel, or Word.
 - For presentation targets, the local runtime is identified as Microsoft PowerPoint, WPS Presentation/WPS Office, none, or unknown.
 - Reconstruction mode is identified as pure editable, hybrid preserved-element, or full-background-assisted.

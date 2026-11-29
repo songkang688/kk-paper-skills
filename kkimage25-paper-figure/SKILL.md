@@ -12,8 +12,10 @@ description: 从论文、代码或技术提示独立完成科研图全流程：�
 >    术语、数据流向时以档案和基准稿为准，不靠参考图或生成图猜技术。图中模块名
 >    与正文不一致要报出来，禁止在图上擅自改名或补不存在的机制。
 > 2. **产物落 `figures25_<venue或主题>_<YYYYMMDD-HHMM>/`**：工作根目录用这一套
->    命名，里面再跑 `init_job.py`。外发只有 `*_Final_4K.png`、`*_Final.pptx`、
->    `*_Final.vsdx` 和包含这三项的 ZIP。PPTX/VSDX/PNG/ZIP 是成品格式不转 PDF；
+>    命名，里面再跑 `init_job.py`。单张图外发 `*_Final_4K.png`、`*_Final.pptx`、
+>    `*_Final.vsdx` 和 ZIP。多张图外发 N 张 PNG + **一个** N 页 PPTX + **一个**
+>    N 画布 VSDX 和 ZIP，不要各交 N 个 Office 文件。PPTX/VSDX 交付前必须过包
+>    结构终检。PPTX/VSDX/PNG/ZIP 是成品格式不转 PDF；
 >    若另写了中文说明 md，落盘验收后立即转同名 PDF。
 > 3. **画图类分工**：本 skill 做「从论文/代码/技术描述生成科研图 + 同版可编辑
 >    PPTX/VSDX」。已有图片只转可编辑走 `kkimage-visio-ppt`；从数据画实验曲线与
@@ -36,7 +38,7 @@ description: 从论文、代码或技术提示独立完成科研图全流程：�
 - 图中文字和数学符号采用论文原语言（默认英文），沟通/审计/操作说明用简体中文。术语不得擅改。
 - 主图先经图像生成工具完成并校正，再转换；不能先做工程流程图并把它冒充 Image2.5 结果。
 - 目标为 **4K 像素尺寸**。横图默认 3840×2160；画面适合 3:2/4:3 时可等比选 3840×2560 / 3840×2880。不得靠改 DPI 或改文件名声称 4K，不得谎称增强图是原生 4K。
-- 每张图的外发成果只有 `*_Final_4K.png`、`*_Final.pptx`、`*_Final.vsdx` 和包含这三项的 ZIP。不再并列输出 concept、paper_ready、technical、raw、备选版本或单独 prompt/report。过程文件留内部。
+- 单张图外发 `*_Final_4K.png`、`*_Final.pptx`、`*_Final.vsdx` 和 ZIP。一次给了或多画了 N 张图，默认合成一份：N 张 PNG + 一个 N 页 PPTX + 一个 N 画布 VSDX，第 i 页/画布对应第 i 张图。不要各交 N 个单页 PPT/Visio。PPTX 必须经过最终兼容性重写，VSDX 必须带齐 `docProps`（core/app/custom）、`visio/windows.xml` 及对应 Relationships，缺一项不得交付。不再并列输出 concept、paper_ready、technical、raw、备选版本或单独 prompt/report。过程文件留内部。
 - 编辑目标：核心文字、公式中可表示的符号、模块、张量示意、图例、箭头和连接关系可编辑；真实照片/复杂纹理局部保留为嵌入图。不能整张 PNG 塞进 PPT/Visio 冒充重建，SVG 不能冒充 VSDX。
 - “顶刊顶会”是设计质量目标，不是录用、合规或模型身份的保证。
 
@@ -85,12 +87,25 @@ description: 从论文、代码或技术提示独立完成科研图全流程：�
 支持 Office 时可用其原生 VBA 路线。无 Office 时可由同一清单调用本包补充的原生文件后端：
 
 ```bash
+# 单张图
 python scripts/rebuild_office.py \
   --manifest <job>/internal/reconstruction.json \
   --output-dir <job>/delivery --name Figure01_Overall
+
+# 多张图：一次写入同一个 PPTX / VSDX
+python scripts/rebuild_office.py \
+  --manifest <job>/internal/reconstructions/fig1.json \
+  --manifest <job>/internal/reconstructions/fig2.json \
+  --output-dir <job>/delivery --name FigureSet
+
+# 交付前终检（页数必须等于图数）
+python scripts/office_package.py \
+  <job>/delivery/FigureSet_Final.pptx \
+  <job>/delivery/FigureSet_Final.vsdx \
+  --expect-pages 2
 ```
 
-该脚本实际写 PPTX 与 VSDX 基本图元；不是图像理解模型，也不包办复杂效果。未支持的效果不得悄悄丢掉：细化清单为可编辑基本形状，或使用可用的原生 Office 实现。照片/真实实验图只按最小 bbox 保留。
+该脚本实际写 PPTX 与 VSDX 基本图元，写出后会做兼容性重写并硬性检查包结构。它不是图像理解模型，也不包办复杂效果。未支持的效果不得悄悄丢掉：细化清单为可编辑基本形状，或使用可用的原生 Office 实现。照片/真实实验图只按最小 bbox 保留。
 
 ### P4 双向核验与返工
 
@@ -107,7 +122,7 @@ python scripts/bundle_delivery.py \
   --job <job> --name Figure01_Overall
 ```
 
-只从白名单打包三项，不把旧版本/参考图库/审核笔记/用户源码/密钥混进去。最终回复用简体中文给 ZIP 和三文件链接；需要说明真实保留的位图或模型/4K/应用验证限制时用一两句说明，不假装全部原生或全矢量。
+只从白名单打包交付文件（N 张 PNG + 1 PPTX + 1 VSDX），不把旧版本/参考图库/审核笔记/用户源码/密钥混进去。最终回复用简体中文给 ZIP 和文件链接；需要说明真实保留的位图或模型/4K/应用验证限制时用一两句说明，不假装全部原生或全矢量。
 
 ## 3. 不得违背的约束
 

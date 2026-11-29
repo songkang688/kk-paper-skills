@@ -10,7 +10,7 @@
 | P2F FREEZE | 唯一 PNG 事实与视觉均通过 | approved_master.json + SHA256 | 未通过不得转换 |
 | P3 CONVERT | 调用原转换技能，双格式同清单重建 | reconstruction.json, conversion_record.json | 修 bbox/字体/连接，不换风格 |
 | P4 VERIFY | 两格式实际渲染、逐项语义和差异检查 | qa_report.json, renders/ | 技术错回 P2，重建错回 P3 |
-| P5 PACKAGE | 白名单三文件、哈希一致、交付 | delivery + ZIP | 未通过不能输出伪成功包 |
+| P5 PACKAGE | 白名单交付文件、哈希一致、包结构终检通过 | delivery + ZIP | 未通过不能输出伪成功包 |
 
 ## 信息压缩而不失真
 
@@ -26,7 +26,7 @@
 
 ## 多图与版本
 
-未请求多图就只画一张。多图共享 style lock、术语表和输入/输出编码；每张各自 freeze/hash。用户修改局部时只重做受影响图，但该图的 PNG/PPTX/VSDX 必须同步。可保留 internal 历史用于追踪，不交付多种最终候选。
+未请求多图就只画一张。多图共享 style lock、术语表和输入/输出编码；每张各自 freeze/hash。默认合成一份：N 张 PNG + 一个 N 页 PPTX + 一个 N 画布 VSDX，写入 `internal/suite.json`。用户修改其中一张时，只重做受影响图，但必须重写整个 PPTX/VSDX，保证页序仍与图序一致。可保留 internal 历史用于追踪，不交付多种最终候选。
 
 ## 连续执行而非等待审批
 

@@ -2,20 +2,26 @@
 name: kk-paper-router
 description: >-
   KK 论文任务总路由。所有论文相关请求先经过本 skill 判定意图，再转发到唯一对应的
-  本地 skill：找创新点、读文献、找文献、搭框架、写初稿、润色翻译、画图、LaTeX、
+  本地 skill：创新点调研（专项分栏）、读文献、找文献、搭框架、写初稿、润色翻译、画图、LaTeX、
   查引用、审稿、发表前终检、全局一致性检查、段落多版本对比、论文多方案对比、
-  rebuttal、选会选刊。找创新点时先学近两年顶会顶刊 100 篇再发散，缺口分析用
-  research-gap，收敛用 topic-framing，100 个候选选 3 个，可交付完整可训练代码。
+  rebuttal、选会选刊。
+  【创新点调研专项】整合创新点前十名主力 skills 与 10 轮通用流程总控（innovation-prompt-architect）：
+  默认先用综合排名第 1 的最强技能（idea-spark + 防撞车/反拼接守门）出首轮精品方案，
+  交付后主动列出其余关联主力 skills 与「按完整流程连出 10 套方案」菜单供用户选择。
+  【审稿方式】默认不跑 5 路审稿团：默认先用最权威的审稿方式一（会议用 reviewforge-openreview，
+  期刊用 academic-paper-reviewer）单发精审；审完后追问是否继续用审稿方式二
+  （aaai-review-simulator / paper-redteam 致命伤红队挑刺）或从其他专项维度加审，
+  只有用户明确要求才开完整审稿团。
+  【故事线升级强制确认】任何调用 kkstoryline（V1）或 kkstoryline-v2（V2）前，
+  因工作量庞大，必须先向用户汇报预计步骤数、预计耗时并征得明确同意后才能启动，
+  严禁未经同意直接开跑。
   润色时强制逐段拆句、逐句执行润色，逐句出改前/改后/改前翻译/改后翻译/为什么改
-  五段句卡对照，超过两段落盘为 md 文件并转带封面的 PDF。审稿时并行
-  派发 5 个独立审稿子 agent（reviewforge-openreview、aaai-review-simulator、
-  academic-paper-reviewer、scholar-evaluation、peer-review），各自保存独立报告，
-  父进程汇总输出最终评审意见。提到袁老师/袁非牛/yfn 风格时整条任务转 yfnskills
-  按其内部工作流执行。要一键大改、故事线升级加逐句润色时**默认转 kkstoryline
+  五段句卡对照，超过两段落盘为 md 文件并转带封面的 PDF。提到袁老师/袁非牛/yfn 风格时整条任务转 yfnskills
+  按其内部工作流执行。要一键大改、故事线升级加逐句润色时**默认推荐 kkstoryline
   （V1）七步流水线**；只有用户明确点名 kkstoryline-v2 / KK Story V2 / 故事线 V2
-  才转 `kkstoryline-v2`。Use when the user mentions 论文, paper, manuscript,
+  才转 `kkstoryline-v2`（两者均须先汇报步数耗时并获用户同意再启动）。Use when the user mentions 论文, paper, manuscript,
   审稿, 评审, 润色, 翻译论文, 写初稿, 终检, 最终审查, 一致性检查, 查引用, rebuttal,
-  投稿, 选期刊, 转投, 换会议模板, 模板迁移, 找创新点, 选题, 研究缺口, 袁老师风格, kkstoryline, kkstoryline-v2,
+  投稿, 选期刊, 转投, 换会议模板, 模板迁移, 找创新点, 创新点调研, 选题, 研究缺口, 改进网络结构, 袁老师风格, kkstoryline, kkstoryline-v2,
   故事线 V2, 一键改论文,
   故事线, 跑实验, 训练, GPU, 论文转PPT, 组会汇报, 研究进展, 画图, 画论文图,
   画架构图, 整体架构图, Image2.5, 科研图全流程, 图转PPT, 图转Visio,
@@ -32,8 +38,7 @@ description: >-
 
 只做三件事：判定意图、套上该模式的附加约束与跨 skill 联动、按路由表转发执行。
 本 skill 自己不写论文、不审稿、不润色。复合意图按表内顺序依次执行。
-**一句话就要能开工**：范围类一律用默认直接跑，不为确认而停；确实要问的一次问齐，
-问完按流程一路走到交付。
+**一句话就能开工（重型故事线升级除外）**：常规范围类一律走默认不反复打断；但调用 `kkstoryline` / `kkstoryline-v2` 前必须先报步数与预计耗时并征得同意；审稿与创新点调研默认先出最权威/最强单路结果，完成后再追问关联扩展选项。
 
 **进入某个模式前，必须先读对应 references 文件并逐条照做，不许凭记忆执行。**
 
@@ -42,16 +47,16 @@ description: >-
 | 用户在说什么 | 怎么办 |
 |---|---|
 | 第一次给论文全文 / 稿件文件 / 代码包 | 读 [references/intake-mode.md](references/intake-mode.md)，先吃透：锚定基准路径、全文精读落盘 `paper_context/<稿件名>/`、向用户汇报理解。之后才进其他模式 |
-| 找创新点 / 选题 / 找研究缺口 / 想 idea | 读 [references/ideation-mode.md](references/ideation-mode.md)，先学近两年顶会顶刊 100 篇，`research-gap` 找缺口，发散出候选后 `topic-framing` 收敛选 3，要代码时交付完整可训练 py 并对齐用户参考实现 |
+| 【创新点调研专项】找创新点 / 创新点调研 / 想 idea / 改进网络结构 / 找研究缺口 / 生成创新提示词 | 读 [references/ideation-mode.md](references/ideation-mode.md)。未指定方向默认聚焦「网络结构创新」（有代码先扫描全网 8 大可改位点）。**默认先用排名 #1 最强技能 `idea-spark`（配合 `idea-01-oral-patterns` + 防撞车/反拼接守门）产出首轮精品方案**；交付后**必须追问可选菜单**：① 换其他前十名主力 Skill（`aris-idea-creator`、`ccf-idea-optimizer`、`light-idea`、`idea-04~10` 等）再挖不同视角；② 启动 `innovation-prompt-architect` 全流程按 10 大 Skills 逐个连出 10 套不撞车完整方案；③ 调 `ccf-idea-reviewer` / `aris-kill-argument` 概念严审或走百篇顶会文献缺口普查 |
 | 读这篇论文 / 翻译论文 / 中英对照精读 | `nature-reader`。**这里指读懂别人的论文。若用户是要把自己的中文稿翻成英文投稿，走润色模式的中译英；点名袁老师风格的走 `yfnskills`** |
 | 找文献 / 检索相关工作 | `lit-search`，顶会论文优先 `conf-search` |
 | 开新稿 / 搭框架 / 真假与 XX 占位 / 投稿打包 | `paper-skill`。**已有完整 TeX 要换到另一会议官方模板，不走这里，走 `paper-conference-migration`** |
 | 写初稿 / 写或改章节 | 【写初稿模式】见下。**根据已有论文来写的，先复用 `paper_context`，写句子时就要守 11 条风格，不是写完再另说要不要润色** |
 | 用袁老师风格写 / 改 / 中翻英 / 审阅把关挑毛病 / 回复审稿（提到袁老师、袁非牛、yfn） | `yfnskills` 整条接管：接稿问诊后按其内部四条工作流走（整篇初稿、润色、中翻英、rebuttal），交付 md+PDF 成对。**语句与写作规则用 yfnskills 自己那套**（不注入 11 条，冲突时以 yfnskills 为准），**但润色交付形制与 story 一致、缺一不可**：导师口吻意见书 + 逐句五段句卡对照（改前/改后/改前翻译/改后翻译/为什么改，全覆盖不合并）+ 完整改后终稿 final（`revised/` tex+pdf）。**交付层规则一律以本路由为准**（目录 `yfn_<venue>_<时间戳>/`、落盘即转带封面 PDF、复用 `paper_context`、rebuttal 先读 `paper_reviews/`），事实性红线两边一致 |
-| 跑 kkstoryline / 一键改论文 / 故事线升级加逐句润色 | **默认 `kkstoryline`（V1）**，七步流水线自治执行。**先定 venue 再建目录** `kkstoryline_work_<venue>_<YYYYMMDD-HHMM>/`（例 `kkstoryline_work_ICASSP_20260831-0021`），然后切分、双份意见、ToDoList、六路逐句润色、汇总、三格式成稿。路由不拆解其步骤。**第 5 步逐句润色必须注入** polish-mode 的 11 条语句风格，润色调 `scipilot-writing-skill` 并跑 writing_lint。基础提取先查 `paper_context/<稿件名>/` 复用、缺才补建到那里（跨投稿跨 skill 共用），不重复转换。**没点 V2 不准走 `kkstoryline-v2`** |
-| 点名 kkstoryline-v2 / KK Story V2 / 故事线 V2 / kkstoryline-2 | 才转 `kkstoryline-v2`。在 V1 七步上加第 0 步近邻文献、故事线契约、独立审修、比较与 ZIP。venue 可选，目录 `kkstoryline_v2_work_<稿件名>_<YYYYMMDD-HHMM>/`。交接边界见 [references/academic-handoff.md](references/academic-handoff.md)。第 5 步同样注入 11 条。未点名即使本机装着 V2 也回 V1 |
+| 跑 kkstoryline / 一键改论文 / 故事线升级加逐句润色 | **【启动前强制征得同意！】** 默认推荐 `kkstoryline`（V1，七步流水线）。**无论是否点名，正式建目录开跑前必须先向用户汇报：① 共 7 大步（双份意见 + ToDoList + 6 路逐句润色 + 合并成稿，约 25–40 步执行）；② 预计耗时（按篇幅约 15–30 分钟）；③ 明确询问用户是否确认开始（或先做局部润色/诊断）。只有用户明确同意后才开跑！** 获准后按 V1 自治执行到底：定 venue 建 `kkstoryline_work_<venue>_<YYYYMMDD-HHMM>/`，第 5 步注入 polish-mode 的 11 条语句风格并调 `scipilot-writing-skill`，复用 `paper_context/<稿件名>/`。**没点 V2 不准走 `kkstoryline-v2`** |
+| 点名 kkstoryline-v2 / KK Story V2 / 故事线 V2 / kkstoryline-2 | **【启动前强制征得同意！】** 仅在明确点名 V2 时进入。**开跑前同样必须先汇报预计步数（8 大步含近邻文献、故事线契约、六路润色与独立审修，约 35–55 步）与预计耗时（约 25–45 分钟），明确询问用户是否确认启动，收到同意回复后再建目录开跑。** 工作目录 `kkstoryline_v2_work_<稿件名>_<YYYYMMDD-HHMM>/`，交接边界见 [references/academic-handoff.md](references/academic-handoff.md)，第 5 步同样注入 11 条 |
 | 润色 / 中译英 / 去 AI 味 / 缩写扩写 | 读 [references/polish-mode.md](references/polish-mode.md)。**给了整篇论文就默认全文润色，不问范围**。三级拆分：先把全文切成几个部分、每部分拆段落、每段拆句子，逐句执行，逐句出改前/改后/改前翻译/改后翻译/为什么改五段句卡对照；部分数 ≥5 时按部分并行派子 agent，父进程按原顺序拼成总版、通读做合并复审再转带封面 PDF。点名袁老师风格的转 `yfnskills` |
-| 审稿 / 评审 / 看能不能中 / 模拟审稿人 | 读 [references/review-mode.md](references/review-mode.md)，并行派 5 个审稿子 agent，五份报告落盘后父进程综合。**点名让袁老师审阅把关的走 `yfnskills`，不派 5 路** |
+| 审稿 / 评审 / 看能不能中 / 模拟审稿人 | 读 [references/review-mode.md](references/review-mode.md)。**默认不跑 5 路审稿团！** 默认直接执行【审稿方式一：权威单发主审】（会议稿默认 `reviewforge-openreview`，期刊稿默认 `academic-paper-reviewer`），交付报告后**必须追问**：是否继续【审稿方式二：红队致命伤挑刺（`aaai-review-simulator` / `paper-redteam`）】，或改从 `scholar-evaluation` / `peer-review` / `ccf-idea-reviewer` 等其他维度加审。只有用户明确点名要全套审稿团时才 5 路并行。**点名让袁老师审阅把关的走 `yfnskills`** |
 | 发表前最终审查 / 终检 / 投稿前过一遍 | 读 [references/final-check-mode.md](references/final-check-mode.md)，十步全面体检：一致性、逐句语法、标点微排版、公式符号、图表细节、引用文献、数值清零、格式合规（对齐官网实测）、投稿材料元数据、体检总表加 P0/P1/P2 报告 |
 | 前后不对应 / 术语数值矛盾 / 一致性检查 | 读 [references/consistency-check.md](references/consistency-check.md) |
 | 同一段落多个英文版本对比、选哪个表达 | `paragraph-compare-polish` |
@@ -60,8 +65,8 @@ description: >-
 | 论文转 PPT / 组会汇报 / 文献汇报幻灯片 | `nature-paper2ppt`，出中文 PPTX 加讲稿备注。**只用这一个，不许用 `pptx`、`presenton`、`baoyu-slide-deck`**——那三个是通用做片子的，不懂论文汇报的叙事结构与讲稿分工。启动带上 `paper_context/<稿件名>/` 吃透档案，贡献点、数值、图表说明直接取档案，不重读全文；没建档的先走 intake。产物落 `slides_<venue或主题>_<YYYYMMDD-HHMM>/`，PPTX 是成品格式不转 PDF |
 | 写研究进展 / 阶段汇报 / 本周做了什么 | `progress-report`，读 `MEMORY_LOG.md` 与实验日志出结构化进展报告 |
 | 画实验结果图 / 消融图 | `scientific-visualization`，从数据出图。**禁止用图像模型伪造曲线或实验照片** |
-| 画论文架构图 / overall / 模块图 / LoRA 图 / Image2.5 优化科研图 / 要 4K 主图加 PPT 和 Visio | `kkimage25-paper-figure`：材料与事实锁定 → 参考风格 → 实际生图并校正唯一 4K 主图 → 内置 `kkimage-visio-ppt` 转同版 PPTX+VSDX → 渲染核验 → 白名单 ZIP。**未指范围默认画一张 overall**，不擅自扩成套装。启动带上 `paper_context`，模块名、图注、术语从档案取，不靠参考图当技术事实。产物落 `figures25_<venue或主题>_<YYYYMMDD-HHMM>/`。P3 转文件传 `parent_routed=true, caller=kkimage25-paper-figure, stage=convert-only`，禁止回环。写初稿/kkstoryline 在方法与证据锁定后、终稿编译前可按需调用，不重跑改稿流水线 |
-| 把这张已有图做成可编辑的 / 图转 PPT 形状 / 复现论文里的现成架构图 / 图转 VBA | `kkimage-visio-ppt`：图片重建成可编辑 Office Shapes，出 `.bas` 宏加 `.pptx`，照它的硬触发条件把复杂原图元素保留为裁图。**只做「已有图片 → 可编辑图形」**——从零画论文图走 `kkimage25-paper-figure`，从数据画图走 `scientific-visualization`。重建自己论文的图时先读 `paper_context` 里的图注与模块名，不靠看图猜；图与正文不一致要报出来。产物落 `figures_<venue或主题>_<YYYYMMDD-HHMM>/` |
+| 画论文架构图 / overall / 模块图 / LoRA 图 / Image2.5 优化科研图 / 要 4K 主图加 PPT 和 Visio | `kkimage25-paper-figure`：材料与事实锁定 → 参考风格 → 实际生图并校正唯一 4K 主图 → 内置 `kkimage-visio-ppt` 转同版 PPTX+VSDX → 渲染核验 → 白名单 ZIP。**未指范围默认画一张 overall**，不擅自扩成套装。一次多张图则 N 张 PNG + 一个 N 页 PPTX + 一个 N 画布 VSDX，PPTX/VSDX 必须过包结构终检。启动带上 `paper_context`，模块名、图注、术语从档案取，不靠参考图当技术事实。产物落 `figures25_<venue或主题>_<YYYYMMDD-HHMM>/`。P3 转文件传 `parent_routed=true, caller=kkimage25-paper-figure, stage=convert-only`，禁止回环。写初稿/kkstoryline 在方法与证据锁定后、终稿编译前可按需调用，不重跑改稿流水线 |
+| 把这张已有图做成可编辑的 / 图转 PPT 形状 / 复现论文里的现成架构图 / 图转 VBA | `kkimage-visio-ppt`：图片重建成可编辑 Office Shapes，出 `.bas` 宏加 `.pptx`，照它的硬触发条件把复杂原图元素保留为裁图。一次多张图只交一个 PPT（N 页），不要各交 N 个文件。**只做「已有图片 → 可编辑图形」**——从零画论文图走 `kkimage25-paper-figure`，从数据画图走 `scientific-visualization`。重建自己论文的图时先读 `paper_context` 里的图注与模块名，不靠看图猜；图与正文不一致要报出来。产物落 `figures_<venue或主题>_<YYYYMMDD-HHMM>/` |
 | LaTeX 编译报错 / 公式排版 | `latex-writer`。**整篇换会议模板不是编译修补，走 `paper-conference-migration`** |
 | 查参考文献真假 | `cite-verify` |
 | 回复审稿意见 / rebuttal / 修回信 | `nature-response`。启动时带上吃透档案，本地 `paper_reviews/` 里有模拟审稿报告的一并读入，把模拟审出的问题提前挡在回复里。点名袁老师风格的走 `yfnskills` 的 rebuttal_workflow |
@@ -73,7 +78,7 @@ description: >-
 
 触发：画论文架构图/总体图/模块图，并要求 Image2.5 优化图、PPT、Visio 或全流程配套。
 路由：`kkimage25-paper-figure/SKILL.md`。
-默认：未明确局部范围画一张 overall；一个最终图版；4K PNG + 同版可编辑 PPTX + 原生 VSDX，最后 ZIP。
+默认：未明确局部范围画一张 overall；一个最终图版；4K PNG + 同版可编辑 PPTX + 原生 VSDX，最后 ZIP。一次多张图则 N 张 PNG + 一个 N 页 PPTX + 一个 N 画布 VSDX。
 执行顺序：材料/事实锁定 → 参考风格 → 实际图像生成与校正 → 冻结唯一主图 → kkimage-visio-ppt 重建 → 两格式渲染核验 → 白名单交付。
 图像转换是子阶段，传递 `parent_routed=true, caller=kkimage25-paper-figure, stage=convert-only`，避免循环路由；仍需遵守主路由铁律。
 仅转已有图继续走原 kkimage-visio-ppt；真实实验曲线继续走 scientific-visualization；不要重跑不需要的 kkstoryline 阶段。
@@ -126,11 +131,10 @@ description: >-
   句卡里「改前」「改后」纯英文，「改前翻译」「改后翻译」「为什么改」用中文。判断依据很简单：
   这段文字将来会不会原样出现在投出去的稿子里——会，就纯英文；只是讲给作者听的，
   就中文。yfnskills 也照此，它本来就是英文改写稿用英文、解释用中文。
-- **一次问齐、流程中间不停**：范围类一律走默认直接开跑，不为确认而停——审稿默认
-  5 路全审，润色默认全文，载体与语言方向按稿件自行判定，用户点了具体范围才按
-  点的来。只有真正卡住流程的硬缺失（主要是 venue，且 `paper_context` 里也查不到）
-  才在开跑前一次性问齐，问完一路执行到交付，步骤之间绝不停下等确认。
-  别把一个流程切成一问一停。
+- **一次问齐、流程中间不停（重型流水线前置确认例外）**：
+  - **【故事线升级前置确认闸门（最高优先级）】**：凡是准备启动 `kkstoryline`（V1）或 `kkstoryline-v2`（V2），因为整条流水线工作量巨大，**开跑前必须先向用户汇报：① 阶段与预计总步数；② 预计所需时间；③ 询问用户是否确认开始执行**。得到明确同意后再建目录开工，开工后一路跑完不中途频繁打断。
+  - **【审稿与创新点调研的渐进式追问】**：审稿默认只先跑最权威的【方式一】，创新点调研默认只先跑排名第 1 的最强技能（`idea-spark`），交付首轮结果后再向用户列出方式二/其余维度或前十名关联技能/10 套全流程选项，由用户按需勾选。
+  - 其余常规任务（如全文润色、终检、查引用等）仍遵循“范围类走默认、不反复打断，缺硬信息（如 venue）开工前一次问齐，开跑后一路走到交付”。
 
   **开跑前的那一次问诊算在这一次里，不算违反本条**：yfnskills 的接稿问诊
   （投哪儿、做什么、改哪节）、intake 的吃透汇报、experiment-mode 的 brief 确认，

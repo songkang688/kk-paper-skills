@@ -52,11 +52,32 @@ When the user provides an image and asks for reconstruction, the default target 
 
 - A complete VBA macro file or code block that reconstructs the image with editable Office Shapes.
 - Any preserved local image assets needed for hybrid reconstruction, with clear labels showing they are not editable Shapes.
-- A presentation file created from that macro when local automation is available, or a clear statement that local presentation automation was blocked or unsupported.
+- One presentation file for all source images (N images → N slides in the same deck) when local automation is available, or a clear statement that local presentation automation was blocked or unsupported.
 - The generated deck opened for the user when local PowerPoint/WPS opening is available.
 - A short run report that says whether the macro was executed, whether the deck opened, and where the generated `.bas` / `.pptx` / `.pptm` files are located.
 
 Do not satisfy an image-to-VBA request by generating only a PNG image, raster preview, static screenshot, or visual mockup. If a preview image is useful, create it only in addition to the editable VBA/PPT deliverables.
+
+## 多图默认合成一份
+
+用户一次给了 N 张图，默认只交 **一个** PPTX，里面 N 页，第 i 页对应第 i 张图。不要另存 N 个独立 PPT。VBA 必须在同一 Presentation 里 `Slides.Add` N 次，禁止循环另存为。若同时交付 Visio，同样只交 **一个** VSDX、N 个画布，页序与图序一致。单张图仍是一页/一画布。
+
+## 交付前 Office 包终检（硬门）
+
+PPTX 交出前必须经过最终兼容性重写，缺一项即失败：
+
+- 存在 `docProps/core.xml`、`docProps/app.xml`、`docProps/custom.xml`
+- 根 `_rels/.rels` 含 officeDocument、core-properties、extended-properties、custom-properties
+- `custom.xml` 含 `KK25CompatibilityRewrite`
+- 页数等于图数
+
+本机有 Python 时执行：
+
+```bash
+python scripts/office_package.py --rewrite <deck.pptx> --expect-pages N
+```
+
+VSDX（若由配套 kkimage25 后端写出）还必须带齐：`visio/document.xml`、`pages/pages.xml`、`pages/pageN.xml`、`visio/windows.xml`、`docProps/core.xml` / `app.xml` / `custom.xml`；根关系含 document/core/app/custom；document 关系含 pages 与 windows；pages 关系指向每一个 `pageN.xml`。打开时若提示修复，一律返工，不得当完成。
 
 ## Hybrid Preservation Mode
 
@@ -264,7 +285,7 @@ The macro must include:
 
 - A `Sub ... End Sub` wrapper.
 - Host-appropriate setup:
-  - PowerPoint: create a new presentation or a new blank slide by default, set slide size, and clear only generated shapes if working inside an existing deck.
+  - PowerPoint: create one new presentation. One source image → one slide. N source images → N slides in the same deck (never N files). Set slide size, and clear only generated shapes if working inside an existing deck.
   - Excel: create or use a worksheet drawing area, clear shapes in the target area, optionally adjust cells behind it.
   - Word: create or use a document page/canvas, clear generated shapes by name prefix where possible.
 - Canvas cleanup code.
@@ -380,6 +401,7 @@ For "1:1" requests:
 - `scripts/run_powerpoint_vba_macos.py`: attempt to run generated PowerPoint VBA through macOS PowerPoint automation and bring PowerPoint forward.
 - `scripts/run_powerpoint_vba_windows.ps1`: attempt to import and run generated VBA through Windows Microsoft PowerPoint COM automation.
 - `scripts/compare_images.py`: compare source image and rendered VBA screenshot.
+- `scripts/office_package.py`: PPTX/VSDX 兼容性重写与包结构终检。
 - `scripts/coordinate_helper.py`: convert image pixels to Office point coordinates.
 - `references/vba-shape-patterns.md`: common Office Shapes patterns.
 - `references/reconstruction-checklist.md`: detailed review checklist.

@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
-# 把 kk-paper-skills 拉到当前论文项目，装成项目级局部 skills，并写好路由规则。
-# 在论文项目根目录执行，不要在本仓库根目录当论文项目装。
+# 把 kk-paper-skills 安装为【全局 skills】或【项目级局部 skills】，并写好路由规则。
 set -euo pipefail
 
 REPO_URL="${KK_PAPER_SKILLS_REPO:-https://github.com/songkang688/kk-paper-skills.git}"
@@ -8,13 +7,15 @@ REPO_NAME="kk-paper-skills"
 CACHE_DIR=""
 PROJECT=""
 MODE="link"
+GLOBAL_INSTALL=0
 
 usage() {
   cat <<'EOF'
 用法:
-  ./install.sh                      在当前目录装成局部 skills
-  ./install.sh --project /path      装到指定论文项目
-  ./install.sh --copy               复制进 .agents/skills（默认同名软链）
+  ./install.sh                      在当前论文项目装成局部 skills
+  ./install.sh --global             安装到本机全部 AI 客户端全局目录（Cursor / Codex / Claude Code / Antigravity / .agents）
+  ./install.sh --project /path      装到指定论文项目（局部 skills）
+  ./install.sh --copy               复制完整文件（默认同名软链）
   ./install.sh --source /path       不重新 clone，用已有仓库当源
 
 环境变量:
@@ -24,6 +25,7 @@ EOF
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
+    --global) GLOBAL_INSTALL=1; shift ;;
     --project) PROJECT="${2:-}"; shift 2 ;;
     --source) CACHE_DIR="${2:-}"; shift 2 ;;
     --copy) MODE="copy"; shift ;;
@@ -32,20 +34,10 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
-if [[ -z "$PROJECT" ]]; then
-  PROJECT="$(pwd)"
-fi
-PROJECT="$(cd "$PROJECT" && pwd)"
-
 is_suite_root() {
   local d="$1"
   [[ -f "$d/kk-paper-router/SKILL.md" && -f "$d/install.sh" ]]
 }
-
-if is_suite_root "$PROJECT" && [[ -z "${KK_PAPER_SKILLS_ALLOW_SELF:-}" ]]; then
-  echo "当前目录就是 kk-paper-skills 仓库本身。请到论文项目根目录再跑，或加 --project /你的论文项目" >&2
-  exit 1
-fi
 
 clone_or_pull() {
   local dest="$1"
@@ -60,10 +52,79 @@ clone_or_pull() {
     if gh repo clone songkang688/kk-paper-skills "$dest"; then
       return
     fi
-    echo "gh clone 未成功，改用 git clone（私有库需要已登录或已配 SSH）"
+    echo "gh clone 未成功，改用 git clone"
   fi
   git clone "$REPO_URL" "$dest"
 }
+
+sync_skills_to_dir() {
+  local src_root="$1"
+  local dst_dir="$2"
+  local mode="$3"
+  mkdir -p "$dst_dir"
+  local count=0
+  for skill_dir in "$src_root"/*/; do
+    [[ -f "${skill_dir}SKILL.md" ]] || continue
+    local name
+    name="$(basename "$skill_dir")"
+    local target="$dst_dir/$name"
+    if [[ "$mode" == "copy" ]]; then
+      rm -rf "$target"
+      mkdir -p "$target"
+      rsync -a --delete --exclude '.git' --exclude '.DS_Store' --exclude '__pycache__' "$skill_dir" "$target/"
+    else
+      if [[ -d "$target" && ! -L "$target" ]]; then
+        rm -rf "$target"
+      fi
+      ln -sfn "$src_root/$name" "$target"
+    fi
+    count=$((count + 1))
+  done
+  echo "  -> $dst_dir ($count 个 skills)"
+}
+
+# === 全局安装模式 ===
+if [[ "$GLOBAL_INSTALL" -eq 1 ]]; then
+  if [[ -z "$CACHE_DIR" ]]; then
+    SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+    if is_suite_root "$SCRIPT_DIR"; then
+      CACHE_DIR="$SCRIPT_DIR"
+    elif is_suite_root "$(pwd)"; then
+      CACHE_DIR="$(pwd)"
+    else
+      CACHE_DIR="$HOME/.$REPO_NAME"
+      clone_or_pull "$CACHE_DIR"
+    fi
+  else
+    CACHE_DIR="$(cd "$CACHE_DIR" && pwd)"
+    if ! is_suite_root "$CACHE_DIR"; then
+      echo "--source 不是 kk-paper-skills 仓库: $CACHE_DIR" >&2
+      exit 1
+    fi
+  fi
+
+  echo "正在将 kk-paper-skills 全量同步到本机全部 AI 客户端全局目录（模式: ${MODE}）..."
+  sync_skills_to_dir "$CACHE_DIR" "$HOME/.agents/skills" "$MODE"
+  sync_skills_to_dir "$CACHE_DIR" "$HOME/.cursor/skills" "$MODE"
+  sync_skills_to_dir "$CACHE_DIR" "$HOME/.codex/skills" "$MODE"
+  sync_skills_to_dir "$CACHE_DIR" "$HOME/.claude/skills" "$MODE"
+  sync_skills_to_dir "$CACHE_DIR" "$HOME/.gemini/config/skills" "$MODE"
+  echo
+  echo "全局安装完成！源仓库: $CACHE_DIR"
+  echo "现在在电脑上任意项目目录打开 Cursor / Codex / Claude Code / Antigravity，均可直接调用全套技能。"
+  exit 0
+fi
+
+# === 项目级局部安装模式 ===
+if [[ -z "$PROJECT" ]]; then
+  PROJECT="$(pwd)"
+fi
+PROJECT="$(cd "$PROJECT" && pwd)"
+
+if is_suite_root "$PROJECT" && [[ -z "${KK_PAPER_SKILLS_ALLOW_SELF:-}" ]]; then
+  echo "当前目录就是 kk-paper-skills 仓库本身。若要装到全局请加 --global；装到某论文项目请加 --project /你的论文项目" >&2
+  exit 1
+fi
 
 if [[ -z "$CACHE_DIR" ]]; then
   if is_suite_root "$(pwd)" && [[ "$(pwd)" != "$PROJECT" ]]; then
@@ -93,8 +154,7 @@ for skill_dir in "$CACHE_DIR"/*/; do
   if [[ "$MODE" == "copy" ]]; then
     rm -rf "$target"
     mkdir -p "$target"
-    # 解引用软链，保证项目里是完整文件
-    rsync -a --delete --exclude '.git' --exclude '.DS_Store' "$skill_dir" "$target/"
+    rsync -a --delete --exclude '.git' --exclude '.DS_Store' --exclude '__pycache__' "$skill_dir" "$target/"
   else
     rel="$(python3 -c 'import os,sys; print(os.path.relpath(sys.argv[1], sys.argv[2]))' "$CACHE_DIR/$name" "$SKILLS_DST")"
     ln -sfn "$rel" "$target"

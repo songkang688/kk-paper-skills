@@ -18,7 +18,7 @@
 
 触发：画论文架构图/总体图/模块图，并要求 Image2.5 优化图、PPT、Visio 或全流程配套。
 路由：`kkimage25-paper-figure/SKILL.md`。
-默认：未明确局部范围画一张 overall；一个最终图版；4K PNG + 同版可编辑 PPTX + 原生 VSDX，最后 ZIP。
+默认：未明确局部范围画一张 overall；一个最终图版；4K PNG + 同版可编辑 PPTX + 原生 VSDX，最后 ZIP。一次多张图则 N 张 PNG + 一个 N 页 PPTX + 一个 N 画布 VSDX。
 执行顺序：材料/事实锁定 → 参考风格 → 实际图像生成与校正 → 冻结唯一主图 → kkimage-visio-ppt 重建 → 两格式渲染核验 → 白名单交付。
 图像转换是子阶段，传递 `parent_routed=true, caller=kkimage25-paper-figure, stage=convert-only`，避免循环路由；仍需遵守主路由铁律。
 仅转已有图继续走原 kkimage-visio-ppt；真实实验曲线继续走 scientific-visualization；不要重跑不需要的 kkstoryline 阶段。

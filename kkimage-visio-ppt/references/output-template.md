@@ -20,7 +20,7 @@ List what was detected or inferred:
 List the local artifacts that were created or attempted:
 
 - VBA source:
-- Editable deck:
+- Editable deck (one file; N images → N slides):
 - Preserved raster assets, if any:
 - Opened in app: yes/no, with blocker if no.
 - Automation runner, if created or used:

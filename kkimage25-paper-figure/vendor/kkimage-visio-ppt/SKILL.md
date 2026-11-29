@@ -57,6 +57,20 @@ When the user provides an image and asks for reconstruction, the default target 
 
 Do not satisfy an image-to-VBA request by generating only a PNG image, raster preview, static screenshot, or visual mockup. If a preview image is useful, create it only in addition to the editable VBA/PPT deliverables.
 
+## 多图默认合成一份
+
+用户一次给了 N 张图，默认只交 **一个** PPTX，里面 N 页，第 i 页对应第 i 张图。不要另存 N 个独立 PPT。VBA 必须在同一 Presentation 里 `Slides.Add` N 次，禁止循环另存为。若同时交付 Visio，同样只交 **一个** VSDX、N 个画布，页序与图序一致。
+
+## 交付前 Office 包终检（硬门）
+
+PPTX 交出前必须经过最终兼容性重写：`docProps/core.xml`、`app.xml`、`custom.xml` 齐全；根 Relationships 含 officeDocument / core-properties / extended-properties / custom-properties；`custom.xml` 含 `KK25CompatibilityRewrite`；页数等于图数。上层编排器调用：
+
+```bash
+python ../../scripts/office_package.py --rewrite <deck.pptx> --expect-pages N
+```
+
+VSDX 还必须带齐 `visio/windows.xml`、`docProps/app.xml` / `custom.xml` 及对应 Relationships。打开时若提示修复，一律返工。
+
 ## Hybrid Preservation Mode
 
 Use hybrid preservation when any of the hard triggers below fire. Do not rely on subjective judgment about whether the result "looks cluttered" — model self-assessment is biased toward editable reconstruction, which causes complex artwork to be redrawn poorly. The goal is to preserve high-complexity artwork while keeping the diagram's editable structure editable.
