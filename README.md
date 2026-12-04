@@ -70,7 +70,7 @@ curl -fsSL https://raw.githubusercontent.com/songkang688/kk-paper-skills/main/in
 |---|---|---|
 | **文献检索与精读** | `conf-search`、`lit-search`、`nature-reader` | 顶会顶刊检索、中英对照精读翻译 |
 | **写作与排版** | `paper-skill`、`research-paper-writing`、`research-paper-writing-pengsida`、`anti-defensive-writing`、`anti-defensive-writing-en`、`scipilot-writing-skill`、`latex-writer` | 框架与防造假占位、CV/ML 叙事、彭思达方法论、**中英双版反防御性写作全局护栏**、逐句五段句卡润色、LaTeX 排版 |
-| **故事线与版本改稿** | `kkstoryline`（V1，**启动前先报步数耗时并征得同意**）、`kkstoryline-v2`（V2，点名+同意）、`yfnskills`、`paragraph-compare-polish`、`paper-version-compare` | 故事线升级与全篇逐句精修、袁非牛老师风格工作流、同段多版对比、多方案主线 PK |
+| **故事线与版本改稿** | `kkstoryline`（V1，**启动前先报步数耗时并征得同意**）、`kkstoryline-v2`（V2，点名+同意）、`yfnskills`（**烟雾/烟火类论文优先考虑 FNY 风格**）、`paragraph-compare-polish`、`paper-version-compare` | 故事线升级与全篇逐句精修、袁非牛（FNY）风格工作流、同段多版对比、多方案主线 PK |
 | **分层权威审稿** | **方式一（默认）**：`reviewforge-openreview`（会议）/ `academic-paper-reviewer`（期刊）<br>**方式二（追问）**：`aaai-review-simulator`、`paper-redteam`<br>**专项加审**：`scholar-evaluation`、`peer-review` | 默认单发权威主审不繁琐；审完追问是否进入方式二红队致命挑刺或其他维度加审，按需才开五路审稿团 |
 | **科研画图与转图形** | `kkimage25-paper-figure`、`kkimage-visio-ppt`、`scientific-visualization` | 4K 科研架构图 + 同版 PPTX/VSDX、已有图转可编辑 Office 形状、实验数据曲线图 |
 | **实验闭环** | `auto-experiment`、`experiment-status`、`gpu-monitor` | 自动实验循环、训练进度追踪与 GPU 空闲监控 |

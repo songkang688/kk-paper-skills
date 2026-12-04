@@ -20,12 +20,14 @@ description: >-
   anti-defensive-writing-en）：以“学术发布会”视角围绕最强证据立叙事，禁止自我削弱措辞、
   禁止实验流水账、禁止把短板设为比赛主战场、禁止给审稿人递刀子。
   润色时强制逐段拆句、逐句执行润色，逐句出改前/改后/改前翻译/改后翻译/为什么改
-  五段句卡对照，超过两段落盘为 md 文件并转带封面的 PDF。提到袁老师/袁非牛/yfn 风格时整条任务转 yfnskills
-  按其内部工作流执行。要一键大改、故事线升级加逐句润色时**默认推荐 kkstoryline
+  五段句卡对照，超过两段落盘为 md 文件并转带封面的 PDF。提到袁老师/袁非牛/yfn/fny 风格，
+  或论文属于**烟雾/烟火类型（如烟雾检测、烟雾分割、烟雾抠图、火灾烟雾识别）**时，
+  在起草、润色、中翻英、风格把关或 rebuttal 环节**优先考虑并默认推荐 `yfnskills`**（FNY 风格，
+  语料深度建模烟雾领域论文）；非烟雾论文未点名时不进 `yfnskills`。要一键大改、故事线升级加逐句润色时**默认推荐 kkstoryline
   （V1）七步流水线**；只有用户明确点名 kkstoryline-v2 / KK Story V2 / 故事线 V2
   才转 `kkstoryline-v2`（两者均须先汇报步数耗时并获用户同意再启动）。Use when the user mentions 论文, paper, manuscript,
   审稿, 评审, 润色, 翻译论文, 写初稿, 终检, 最终审查, 一致性检查, 查引用, 数值审计, rebuttal,
-  投稿, 选期刊, 转投, 换会议模板, 模板迁移, 找创新点, 创新点调研, 选题, 研究缺口, 改进网络结构, 防御性写作, 去防御性, 心虚, 袁老师风格, kkstoryline, kkstoryline-v2,
+  投稿, 选期刊, 转投, 换会议模板, 模板迁移, 找创新点, 创新点调研, 选题, 研究缺口, 改进网络结构, 防御性写作, 去防御性, 心虚, 袁老师风格, fny, 烟雾论文, kkstoryline, kkstoryline-v2,
   故事线 V2, 一键改论文,
   故事线, 跑实验, 训练, GPU, 论文转PPT, 组会汇报, 研究进展, 画图, 画论文图,
   画架构图, 整体架构图, Image2.5, 科研图全流程, 图转PPT, 图转Visio,
@@ -57,7 +59,7 @@ description: >-
 | 开新稿 / 搭框架 / 真假与 XX 占位 / 投稿打包 | `paper-skill`。**已有完整 TeX 要换到另一会议官方模板，不走这里，走 `paper-conference-migration`** |
 | 写初稿 / 写或改章节 | 【写初稿模式】见下（`paper-skill` → `research-paper-writing` / `research-paper-writing-pengsida` + 强制叠加 `anti-defensive-writing` / `anti-defensive-writing-en` → 润色）。**根据已有论文来写的，先复用 `paper_context`，写句子时就要守 12 条风格（含反防御性写作），不是写完再另说要不要润色** |
 | 去防御性写作 / 太心虚 / 改掉自我削弱 / 按发布会重构摘要引言结论 | `anti-defensive-writing`（英文稿同步加载 `anti-defensive-writing-en`）：围绕最强证据重排叙事主线、清除自我贬低词（`unfortunately / merely / only / limited / 遗憾的是 / 仅`）、删除实验流水账与结论末段自我否定，不替审稿人递刀子 |
-| 用袁老师风格写 / 改 / 中翻英 / 审阅把关挑毛病 / 回复审稿（提到袁老师、袁非牛、yfn） | `yfnskills` 整条接管：接稿问诊后按其内部四条工作流走（整篇初稿、润色、中翻英、rebuttal），交付 md+PDF 成对。**语句与写作规则用 yfnskills 自己那套**（不注入 11 条，冲突时以 yfnskills 为准），**但润色交付形制与 story 一致、缺一不可**：导师口吻意见书 + 逐句五段句卡对照（改前/改后/改前翻译/改后翻译/为什么改，全覆盖不合并）+ 完整改后终稿 final（`revised/` tex+pdf）。**交付层规则一律以本路由为准**（目录 `yfn_<venue>_<时间戳>/`、落盘即转带封面 PDF、复用 `paper_context`、rebuttal 先读 `paper_reviews/`），事实性红线两边一致 |
+| 用袁老师/FNY风格写/改/中翻英/审阅/回复审稿，或**烟雾/烟火类型英文论文（优先考虑）**（提到袁老师、袁非牛、yfn、fny，或稿件属于烟雾检测/分割/抠图类） | **烟雾类论文优先考虑 `yfnskills`（FNY 风格）**；点名或确认为烟雾类论文且用户未指定其他风格时，整条由 `yfnskills` 接管：接稿问诊后按其内部四条工作流走（整篇初稿、润色、中翻英、rebuttal），交付 md+PDF 成对。**语句与写作规则用 yfnskills 自己那套**（不注入 12 条，冲突时以 yfnskills 为准），**但润色交付形制与 story 一致、缺一不可**：导师口吻意见书 + 逐句五段句卡对照（改前/改后/改前翻译/改后翻译/为什么改，全覆盖不合并）+ 完整改后终稿 final（`revised/` tex+pdf）。**交付层规则一律以本路由为准**（目录 `yfn_<venue>_<时间戳>/`、落盘即转带封面 PDF、复用 `paper_context`、rebuttal 先读 `paper_reviews/`），事实性红线两边一致 |
 | 跑 kkstoryline / 一键改论文 / 故事线升级加逐句润色 | **【启动前强制征得同意！】** 默认推荐 `kkstoryline`（V1，七步流水线）。**无论是否点名，正式建目录开跑前必须先向用户汇报：① 共 7 大步（双份意见 + ToDoList + 6 路逐句润色 + 合并成稿，约 25–40 步执行）；② 预计耗时（按篇幅约 15–30 分钟）；③ 明确询问用户是否确认开始（或先做局部润色/诊断）。只有用户明确同意后才开跑！** 获准后按 V1 自治执行到底：定 venue 建 `kkstoryline_work_<venue>_<YYYYMMDD-HHMM>/`，第 5 步注入 polish-mode 的 11 条语句风格并调 `scipilot-writing-skill`，复用 `paper_context/<稿件名>/`。**没点 V2 不准走 `kkstoryline-v2`** |
 | 点名 kkstoryline-v2 / KK Story V2 / 故事线 V2 / kkstoryline-2 | **【启动前强制征得同意！】** 仅在明确点名 V2 时进入。**开跑前同样必须先汇报预计步数（8 大步含近邻文献、故事线契约、六路润色与独立审修，约 35–55 步）与预计耗时（约 25–45 分钟），明确询问用户是否确认启动，收到同意回复后再建目录开跑。** 工作目录 `kkstoryline_v2_work_<稿件名>_<YYYYMMDD-HHMM>/`，交接边界见 [references/academic-handoff.md](references/academic-handoff.md)，第 5 步同样注入 11 条 |
 | 润色 / 中译英 / 去 AI 味 / 缩写扩写 | 读 [references/polish-mode.md](references/polish-mode.md)。**给了整篇论文就默认全文润色，不问范围**。三级拆分：先把全文切成几个部分、每部分拆段落、每段拆句子，逐句执行，逐句出改前/改后/改前翻译/改后翻译/为什么改五段句卡对照；部分数 ≥5 时按部分并行派子 agent，父进程按原顺序拼成总版、通读做合并复审再转带封面 PDF。点名袁老师风格的转 `yfnskills` |
