@@ -20,7 +20,7 @@ description: >-
 > 用户最新约束优先：本版默认保留原格式、无需先定 venue、不把缺陷继续误报为通过。
 > V1 路由里的强制 venue、固定 `kkstoryline_work_<venue>_时间戳` 条款只约束 V1，不套到本流程。
 > 本版工作目录用 `kkstoryline_v2_work_<稿件名>_<YYYYMMDD-HHMM>/`。
-> 第 5 步逐句润色仍注入 polish-mode 的 11 条语句风格，调 `scipilot-writing-skill`。
+> 第 3 步双份意见与第 5 步逐句润色均强制注入 polish-mode 的 12 条语句风格及**反防御性写作护栏（`anti-defensive-writing` + `anti-defensive-writing-en`）**，调 `scipilot-writing-skill`，杜绝防御性表述与主动递刀子。
 > 分阶段加载本版 references，不一次加载所有学术 skills；实际调用前由父节点完整阅读该 skill
 > 及其强制参考，给子节点写明已核实的绝对路径。不可用时记录替代与未完成检查，不冒称调用。
 

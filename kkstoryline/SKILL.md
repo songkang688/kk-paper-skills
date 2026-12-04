@@ -10,13 +10,12 @@ description: >-
 # kkstoryline V1 — 一键全流程（默认）
 
 > **属于 kk-paper-skills 系统**：被直接点名进入时，**先完整读一遍
-> `kk-paper-router/SKILL.md` 的全局铁律再开跑**，这是闸门不是提醒。四条附加约束：
-> ① 第 5 步逐句润色必须注入 polish-mode 的 11 条语句风格（见第五节 e) 条，
-> 父进程负责把绝对路径写进 prompt）；② 第 1 步基础提取先查
-> `paper_context/<稿件名>/` 复用（论文旁边、稿件级、跨投稿共用），缺才补建到
-> 那里，不塞进带时间戳的工作目录；③ 投稿产物目录必须是
-> `kkstoryline_work_<venue>_<YYYYMMDD-HHMM>/`，先定 venue 再建目录；
-> ④ 每步验收通过就立刻把该步 md 转 PDF，不攒到第 7 步（见第一节末与第七步）。
+> `kk-paper-router/SKILL.md` 的全局铁律再开跑**，这是闸门不是提醒。五条附加约束：
+> ① 启动前必须先向用户汇报预计步数与耗时并征得明确同意；
+> ② 第 3 步双份修改意见与第 5 步逐句润色必须注入 polish-mode 的 12 条语句风格及**反防御性写作护栏（`anti-defensive-writing` + `anti-defensive-writing-en`）**，严禁把故事越改越心虚或替审稿人递刀子；
+> ③ 第 1 步基础提取先查 `paper_context/<稿件名>/` 复用（论文旁边、稿件级、跨投稿共用），缺才补建到那里，不塞进带时间戳的工作目录；
+> ④ 投稿产物目录必须是 `kkstoryline_work_<venue>_<YYYYMMDD-HHMM>/`，先定 venue 再建目录；
+> ⑤ 每步验收通过就立刻把该步 md 转 PDF，不攒到第 7 步（见第一节末与第七步）。
 >
 > 本目录是套件里的**默认故事线**。并列的 `kkstoryline-v2/` 是增强版，只有用户点名
 > V2 才走，二者共存、互不覆盖。本仓库内部不许跳过路由；只有完全没装

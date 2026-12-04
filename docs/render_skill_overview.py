@@ -148,7 +148,7 @@ def main():
     d.text((72, 122), "全链路深度学习科研与论文 Agent 工作台  ·  支持全局/局部一键安装", font=sub_f, fill=(210, 216, 228))
 
     # right-side stats
-    stats = [("70", "技能总数"), ("1", "总路由"), ("6", "专项分栏")]
+    stats = [("71", "技能总数"), ("1", "总路由"), ("6", "专项分栏")]
     x = W - 72
     for num, lab in reversed(stats):
         box_w = 175

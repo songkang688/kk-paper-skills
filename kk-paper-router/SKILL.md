@@ -15,13 +15,17 @@ description: >-
   【故事线升级强制确认】任何调用 kkstoryline（V1）或 kkstoryline-v2（V2）前，
   因工作量庞大，必须先向用户汇报预计步骤数、预计耗时并征得明确同意后才能启动，
   严禁未经同意直接开跑。
+  【反防御性写作全局强制护栏】凡涉及写初稿、润色、改稿、故事线升级、摘要/引言/结论、
+  实验组织或 rebuttal 措辞，默认强制叠加 anti-defensive-writing（英文正文同步联动
+  anti-defensive-writing-en）：以“学术发布会”视角围绕最强证据立叙事，禁止自我削弱措辞、
+  禁止实验流水账、禁止把短板设为比赛主战场、禁止给审稿人递刀子。
   润色时强制逐段拆句、逐句执行润色，逐句出改前/改后/改前翻译/改后翻译/为什么改
   五段句卡对照，超过两段落盘为 md 文件并转带封面的 PDF。提到袁老师/袁非牛/yfn 风格时整条任务转 yfnskills
   按其内部工作流执行。要一键大改、故事线升级加逐句润色时**默认推荐 kkstoryline
   （V1）七步流水线**；只有用户明确点名 kkstoryline-v2 / KK Story V2 / 故事线 V2
   才转 `kkstoryline-v2`（两者均须先汇报步数耗时并获用户同意再启动）。Use when the user mentions 论文, paper, manuscript,
-  审稿, 评审, 润色, 翻译论文, 写初稿, 终检, 最终审查, 一致性检查, 查引用, rebuttal,
-  投稿, 选期刊, 转投, 换会议模板, 模板迁移, 找创新点, 创新点调研, 选题, 研究缺口, 改进网络结构, 袁老师风格, kkstoryline, kkstoryline-v2,
+  审稿, 评审, 润色, 翻译论文, 写初稿, 终检, 最终审查, 一致性检查, 查引用, 数值审计, rebuttal,
+  投稿, 选期刊, 转投, 换会议模板, 模板迁移, 找创新点, 创新点调研, 选题, 研究缺口, 改进网络结构, 防御性写作, 去防御性, 心虚, 袁老师风格, kkstoryline, kkstoryline-v2,
   故事线 V2, 一键改论文,
   故事线, 跑实验, 训练, GPU, 论文转PPT, 组会汇报, 研究进展, 画图, 画论文图,
   画架构图, 整体架构图, Image2.5, 科研图全流程, 图转PPT, 图转Visio,
@@ -51,13 +55,14 @@ description: >-
 | 读这篇论文 / 翻译论文 / 中英对照精读 | `nature-reader`。**这里指读懂别人的论文。若用户是要把自己的中文稿翻成英文投稿，走润色模式的中译英；点名袁老师风格的走 `yfnskills`** |
 | 找文献 / 检索相关工作 | `lit-search`，顶会论文优先 `conf-search` |
 | 开新稿 / 搭框架 / 真假与 XX 占位 / 投稿打包 | `paper-skill`。**已有完整 TeX 要换到另一会议官方模板，不走这里，走 `paper-conference-migration`** |
-| 写初稿 / 写或改章节 | 【写初稿模式】见下。**根据已有论文来写的，先复用 `paper_context`，写句子时就要守 11 条风格，不是写完再另说要不要润色** |
+| 写初稿 / 写或改章节 | 【写初稿模式】见下（`paper-skill` → `research-paper-writing` / `research-paper-writing-pengsida` + 强制叠加 `anti-defensive-writing` / `anti-defensive-writing-en` → 润色）。**根据已有论文来写的，先复用 `paper_context`，写句子时就要守 12 条风格（含反防御性写作），不是写完再另说要不要润色** |
+| 去防御性写作 / 太心虚 / 改掉自我削弱 / 按发布会重构摘要引言结论 | `anti-defensive-writing`（英文稿同步加载 `anti-defensive-writing-en`）：围绕最强证据重排叙事主线、清除自我贬低词（`unfortunately / merely / only / limited / 遗憾的是 / 仅`）、删除实验流水账与结论末段自我否定，不替审稿人递刀子 |
 | 用袁老师风格写 / 改 / 中翻英 / 审阅把关挑毛病 / 回复审稿（提到袁老师、袁非牛、yfn） | `yfnskills` 整条接管：接稿问诊后按其内部四条工作流走（整篇初稿、润色、中翻英、rebuttal），交付 md+PDF 成对。**语句与写作规则用 yfnskills 自己那套**（不注入 11 条，冲突时以 yfnskills 为准），**但润色交付形制与 story 一致、缺一不可**：导师口吻意见书 + 逐句五段句卡对照（改前/改后/改前翻译/改后翻译/为什么改，全覆盖不合并）+ 完整改后终稿 final（`revised/` tex+pdf）。**交付层规则一律以本路由为准**（目录 `yfn_<venue>_<时间戳>/`、落盘即转带封面 PDF、复用 `paper_context`、rebuttal 先读 `paper_reviews/`），事实性红线两边一致 |
 | 跑 kkstoryline / 一键改论文 / 故事线升级加逐句润色 | **【启动前强制征得同意！】** 默认推荐 `kkstoryline`（V1，七步流水线）。**无论是否点名，正式建目录开跑前必须先向用户汇报：① 共 7 大步（双份意见 + ToDoList + 6 路逐句润色 + 合并成稿，约 25–40 步执行）；② 预计耗时（按篇幅约 15–30 分钟）；③ 明确询问用户是否确认开始（或先做局部润色/诊断）。只有用户明确同意后才开跑！** 获准后按 V1 自治执行到底：定 venue 建 `kkstoryline_work_<venue>_<YYYYMMDD-HHMM>/`，第 5 步注入 polish-mode 的 11 条语句风格并调 `scipilot-writing-skill`，复用 `paper_context/<稿件名>/`。**没点 V2 不准走 `kkstoryline-v2`** |
 | 点名 kkstoryline-v2 / KK Story V2 / 故事线 V2 / kkstoryline-2 | **【启动前强制征得同意！】** 仅在明确点名 V2 时进入。**开跑前同样必须先汇报预计步数（8 大步含近邻文献、故事线契约、六路润色与独立审修，约 35–55 步）与预计耗时（约 25–45 分钟），明确询问用户是否确认启动，收到同意回复后再建目录开跑。** 工作目录 `kkstoryline_v2_work_<稿件名>_<YYYYMMDD-HHMM>/`，交接边界见 [references/academic-handoff.md](references/academic-handoff.md)，第 5 步同样注入 11 条 |
 | 润色 / 中译英 / 去 AI 味 / 缩写扩写 | 读 [references/polish-mode.md](references/polish-mode.md)。**给了整篇论文就默认全文润色，不问范围**。三级拆分：先把全文切成几个部分、每部分拆段落、每段拆句子，逐句执行，逐句出改前/改后/改前翻译/改后翻译/为什么改五段句卡对照；部分数 ≥5 时按部分并行派子 agent，父进程按原顺序拼成总版、通读做合并复审再转带封面 PDF。点名袁老师风格的转 `yfnskills` |
 | 审稿 / 评审 / 看能不能中 / 模拟审稿人 | 读 [references/review-mode.md](references/review-mode.md)。**默认不跑 5 路审稿团！** 默认直接执行【审稿方式一：权威单发主审】（会议稿默认 `reviewforge-openreview`，期刊稿默认 `academic-paper-reviewer`），交付报告后**必须追问**：是否继续【审稿方式二：红队致命伤挑刺（`aaai-review-simulator` / `paper-redteam`）】，或改从 `scholar-evaluation` / `peer-review` / `ccf-idea-reviewer` 等其他维度加审。只有用户明确点名要全套审稿团时才 5 路并行。**点名让袁老师审阅把关的走 `yfnskills`** |
-| 发表前最终审查 / 终检 / 投稿前过一遍 | 读 [references/final-check-mode.md](references/final-check-mode.md)，十步全面体检：一致性、逐句语法、标点微排版、公式符号、图表细节、引用文献、数值清零、格式合规（对齐官网实测）、投稿材料元数据、体检总表加 P0/P1/P2 报告 |
+| 发表前最终审查 / 终检 / 投稿前过一遍 | 读 [references/final-check-mode.md](references/final-check-mode.md)，十步全面体检：一致性、逐句语法与防御性写作排查（`anti-defensive-writing`）、标点微排版、公式符号、图表细节、引用文献（`cite-verify` + `aris-citation-audit`）、数值清零与原表核对（`aris-paper-claim-audit`）、格式合规（对齐官网实测）、投稿材料元数据、体检总表加 P0/P1/P2 报告 |
 | 前后不对应 / 术语数值矛盾 / 一致性检查 | 读 [references/consistency-check.md](references/consistency-check.md) |
 | 同一段落多个英文版本对比、选哪个表达 | `paragraph-compare-polish` |
 | 论文多方案/多版本对比、选主线、版本合并 | `paper-version-compare` |
@@ -68,8 +73,8 @@ description: >-
 | 画论文架构图 / overall / 模块图 / LoRA 图 / Image2.5 优化科研图 / 要 4K 主图加 PPT 和 Visio | `kkimage25-paper-figure`：材料与事实锁定 → 参考风格 → 实际生图并校正唯一 4K 主图 → 内置 `kkimage-visio-ppt` 转同版 PPTX+VSDX → 渲染核验 → 白名单 ZIP。**未指范围默认画一张 overall**，不擅自扩成套装。一次多张图则 N 张 PNG + 一个 N 页 PPTX + 一个 N 画布 VSDX，PPTX/VSDX 必须过包结构终检。启动带上 `paper_context`，模块名、图注、术语从档案取，不靠参考图当技术事实。产物落 `figures25_<venue或主题>_<YYYYMMDD-HHMM>/`。P3 转文件传 `parent_routed=true, caller=kkimage25-paper-figure, stage=convert-only`，禁止回环。写初稿/kkstoryline 在方法与证据锁定后、终稿编译前可按需调用，不重跑改稿流水线 |
 | 把这张已有图做成可编辑的 / 图转 PPT 形状 / 复现论文里的现成架构图 / 图转 VBA | `kkimage-visio-ppt`：图片重建成可编辑 Office Shapes，出 `.bas` 宏加 `.pptx`，照它的硬触发条件把复杂原图元素保留为裁图。一次多张图只交一个 PPT（N 页），不要各交 N 个文件。**只做「已有图片 → 可编辑图形」**——从零画论文图走 `kkimage25-paper-figure`，从数据画图走 `scientific-visualization`。重建自己论文的图时先读 `paper_context` 里的图注与模块名，不靠看图猜；图与正文不一致要报出来。产物落 `figures_<venue或主题>_<YYYYMMDD-HHMM>/` |
 | LaTeX 编译报错 / 公式排版 | `latex-writer`。**整篇换会议模板不是编译修补，走 `paper-conference-migration`** |
-| 查参考文献真假 | `cite-verify` |
-| 回复审稿意见 / rebuttal / 修回信 | `nature-response`。启动时带上吃透档案，本地 `paper_reviews/` 里有模拟审稿报告的一并读入，把模拟审出的问题提前挡在回复里。点名袁老师风格的走 `yfnskills` 的 rebuttal_workflow |
+| 查参考文献真假 / 引用语义核验 | `cite-verify`（CrossRef/Semantic Scholar/OpenAlex 存在性与元数据核验）+ `aris-citation-audit`（三层存在性/元数据/是否真正支撑原句核验） |
+| 回复审稿意见 / rebuttal / 修回信 / 审稿回复审计 | 起草用 `nature-response`（启动带吃透档案与本地 `paper_reviews/`），审稿回复定稿前用 `aris-rebuttal` 做 Phase 5/6 漏洞审计，并用 `anti-defensive-writing` / `anti-defensive-writing-en` 清除自我削弱措辞与审稿人未问却主动递上去的新弱点（绝不回避已问问题）。点名袁老师风格的走 `yfnskills` 的 rebuttal_workflow |
 | 选会选刊 | 期刊用 `journal-match`（按范围与影响力匹配并出报告）。还没定投哪、只是匹配候选时，会议也先走 `paper-skill` 的 venue 流程并核对官方 CFP。**已经定了目标会、要把现有 TeX 迁过去，走下一行** |
 | 转投 / 换会议模板 / 模板迁移 / 把稿子迁到 XX 官方模板 / 换届格式适配 | `paper-conference-migration`：原 TeX 包 + 目标官方模板 + 会议名和年份。联网核对本年该 track/阶段的作者指南，忠实换 class/宏/作者块/引用样式，保护实验数据与论述，约半页内纯排版可自主，再大先给方案等确认。交付源码 ZIP + 可预览 PDF + 审查记录。启动带 `paper_context`，产物落 `migrate_<目标venue>_<YYYYMMDD-HHMM>/`，不覆盖原稿。不润色、不改故事、不代投稿；迁完要改内容再接 polish / kkstoryline，迁完只是编译失败再接 `latex-writer` |
 
@@ -89,9 +94,7 @@ description: >-
 固定三层，不许跳：
 
 1. `paper-skill`：先定能写什么。真假、证据状态、`XX` 占位、目标 venue 格式。
-2. `research-paper-writing`：逐章节写故事，一段一个意思，claim 对齐实验。
-   写的时候就要守 polish-mode 的 11 条语句风格（不写长难句、正文少用冒号、
-   不堆并列、包装不超证据），当写作约束用，不出逐句句卡。
+2. `research-paper-writing`（CV/ML 方法章节可叠加 `research-paper-writing-pengsida`）+ **强制加载 `anti-defensive-writing`（英文稿同步加载 `anti-defensive-writing-en`）**：按“学术发布会原则”逐章节围绕最强优势写故事，一段一个意思，claim 对齐实验，**杜绝防御性写作、实验流水账与自我削弱表述**。写的时候就要守 polish-mode 的 12 条语句风格（不写长难句、正文少用冒号、不堆并列、包装不超证据、严禁自我削弱递刀子），当写作约束用，不出逐句句卡。
 3. **故事定了就自动接润色模式**，不是写完停下来问要不要润。初稿阶段仍不做
    句级句卡，避免故事没定就抠字；三层一完，立刻按 polish-mode 对这篇初稿
    全文逐句出五段句卡对照并转带封面 PDF，中间不停。根据已有论文写初稿也走这条，
@@ -122,6 +125,7 @@ description: >-
   `kkstoryline_work_TIP_20260831-0021/`。
 - 稿内 `XX` 与 `AUTHOR_INPUT_NEEDED` 按证据缺失处理，任何环节不得编造
   数据、引用或官方政策。
+- **反防御性写作全局强制护栏**：凡涉及论文写作、改稿、润色、故事线升级（V1/V2）、摘要/引言/结论打磨、实验组织或 Rebuttal 措辞，**默认强制叠加 `anti-defensive-writing`（英文正文同步加载 `anti-defensive-writing-en`）**——不平均展示、不主动示弱、不写实验流水账、不把劣势指标设为比赛主战场、不在结论末段突然自我否定、不替审稿人递刀子（始终与事实红线并行：绝不造假或藏数字，只在真实证据内建立最有说服力的叙事）。
 - 审稿与写作不混在同一轮。
 - **输出语言分工**：投的是英文论文，但作者只读中文，所以两类内容分开——
   **讲解、意见、诊断、理由、报告叙述、进度汇报、给用户的话一律中文**；

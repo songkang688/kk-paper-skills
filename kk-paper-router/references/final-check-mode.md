@@ -24,6 +24,9 @@
 - 句长：三个从句以上的句子标出来，建议拆分。
 - 语言 lint：跑 scipilot 的 `scripts/writing_lint.py`，AI 指纹词、机械连接词、
   悬垂 -ing、被动比例、句长节奏全部过一遍，FAIL 项逐条列出。
+- 防御性写作与递刀子扫描（`anti-defensive-writing` / `anti-defensive-writing-en`）：
+  逐段标出自我削弱词（`unfortunately / merely / only achieves / limited / lags behind`）、
+  实验流水账写法、把劣势指标设为比赛主战场，以及结论末段突然新增的自我否定，给出去防御性改法建议。
 
 ## 第 3 步：标点与微排版体检
 
@@ -64,12 +67,12 @@
 - 双向核对：每条参考文献都被正文引用过，正文每个引用都在文献表里。
 - 条目格式统一：期刊名缩写口径、卷期页码、年份、DOI 有没有，选一套模板全篇执行。
 - 查重复条目、同一文献两种写法、作者名拼错、arXiv 版本已正式发表未更新。
-- 允许联网时调 `cite-verify` 对 CrossRef、Semantic Scholar、OpenAlex 核真假。
+- 允许联网时调 `cite-verify` 对 CrossRef、Semantic Scholar、OpenAlex 核真假，并叠加 `aris-citation-audit` 做三层核验（存在性、元数据与所引论文是否真正支撑该句论断）。
 - 引用位置：句号前还是句号后，全篇统一。
 
 ## 第 7 步：数值与占位符清零
 
-- 同一指标数字在摘要、正文、表格、结论四处完全一致，逐个数字对。
+- 同一指标数字在摘要、正文、表格、结论四处完全一致，逐个数字对；有原始实验结果文件时调用 `aris-paper-claim-audit` 逐条核对正文声明与原始输出日志是否严丝合缝（缺原始文件的标 `UNVERIFIABLE`）。
 - 百分比与加和自洽，提升幅度的算法（绝对还是相对）与正文口径一致。
 - 均值加减方差的格式统一（小数位、±、括号）。
 - 全文搜 `XX`、`AUTHOR_INPUT_NEEDED`、`TODO`、`TO FILL`、`??`（LaTeX 断引用）、

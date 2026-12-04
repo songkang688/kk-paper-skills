@@ -1,6 +1,6 @@
 # kk-paper-skills
 
-写 AI/CV 与深度学习论文的整套全链路 Agent Skills 工作台（共 **70 个技能**，含唯一总路由 `kk-paper-router`）。覆盖**创新点调研专项（Top-10 顶会立意引擎 + 10 轮通用流程总控）、文献精读、初稿写作、故事线升级、分层权威审稿、科研画图、LaTeX 模板迁移、实验监控与 Rebuttal**。
+写 AI/CV 与深度学习论文的整套全链路 Agent Skills 工作台（共 **71 个技能**，含唯一总路由 `kk-paper-router`）。覆盖**创新点调研专项（Top-10 顶会立意引擎 + 10 轮通用流程总控）、文献精读、初稿写作、反防御性写作全局护栏、故事线升级、分层权威审稿、科研画图、LaTeX 模板迁移、实验监控与 Rebuttal**。
 
 ---
 
@@ -33,11 +33,12 @@ curl -fsSL https://raw.githubusercontent.com/songkang688/kk-paper-skills/main/in
 
 ---
 
-## 核心升级亮点（最新三大交互准则）
+## 核心升级亮点（最新四大交互准则）
 
 1. **故事线升级启动前强制征求同意**：调用 `kkstoryline`（V1）或 `kkstoryline-v2`（V2）前，因全流程工作量庞大，Agent **必须先向用户汇报需要多少步、预计耗时多久，并明确询问是否继续**，只有获得同意后才建目录开跑。
 2. **审稿方式默认单发最权威主审（取消默认 5 路审稿团轰炸）**：一说审稿，默认直接执行 **【审稿方式一】**（会议稿用 `reviewforge-openreview` OpenReview 官方口径精审；期刊稿用 `academic-paper-reviewer` 主编+同行精审）；审完后主动追问是否继续 **【审稿方式二】**（`aaai-review-simulator` / `paper-redteam` 红队致命伤挑刺）或从其他专项维度加审。只有明确要求时才开五路审稿团。
 3. **新增独立分栏「创新点调研」专项**：内置全网精选前十名顶会立意 Skills + `innovation-prompt-architect` 10 轮通用全流程总控 + 三道防撞车/反拼接守门。默认先用排名 **#1 最强王牌 `idea-spark`** 出首轮精品方案，做完后主动列出其余关联主力 Skills 与「按完整流程连出 10 套不撞车方案」菜单供自由勾选。
+4. **反防御性写作全局强制护栏（中英双版联动）**：凡涉及写初稿、润色（升级为 12 条语句风格）、故事线升级、终检与 Rebuttal 措辞，路由器默认强制加载 `anti-defensive-writing` + `anti-defensive-writing-en`，拦截自我削弱词、实验流水账与主动递刀子句式。
 
 ---
 
@@ -68,7 +69,7 @@ curl -fsSL https://raw.githubusercontent.com/songkang688/kk-paper-skills/main/in
 | 分栏 | 技能名 | 干什么 |
 |---|---|---|
 | **文献检索与精读** | `conf-search`、`lit-search`、`nature-reader` | 顶会顶刊检索、中英对照精读翻译 |
-| **写作与排版** | `paper-skill`、`research-paper-writing`、`research-paper-writing-pengsida`、`anti-defensive-writing`、`scipilot-writing-skill`、`latex-writer` | 框架与防造假占位、CV/ML 叙事、彭思达方法论、反防御性写作、逐句五段句卡润色、LaTeX 排版 |
+| **写作与排版** | `paper-skill`、`research-paper-writing`、`research-paper-writing-pengsida`、`anti-defensive-writing`、`anti-defensive-writing-en`、`scipilot-writing-skill`、`latex-writer` | 框架与防造假占位、CV/ML 叙事、彭思达方法论、**中英双版反防御性写作全局护栏**、逐句五段句卡润色、LaTeX 排版 |
 | **故事线与版本改稿** | `kkstoryline`（V1，**启动前先报步数耗时并征得同意**）、`kkstoryline-v2`（V2，点名+同意）、`yfnskills`、`paragraph-compare-polish`、`paper-version-compare` | 故事线升级与全篇逐句精修、袁非牛老师风格工作流、同段多版对比、多方案主线 PK |
 | **分层权威审稿** | **方式一（默认）**：`reviewforge-openreview`（会议）/ `academic-paper-reviewer`（期刊）<br>**方式二（追问）**：`aaai-review-simulator`、`paper-redteam`<br>**专项加审**：`scholar-evaluation`、`peer-review` | 默认单发权威主审不繁琐；审完追问是否进入方式二红队致命挑刺或其他维度加审，按需才开五路审稿团 |
 | **科研画图与转图形** | `kkimage25-paper-figure`、`kkimage-visio-ppt`、`scientific-visualization` | 4K 科研架构图 + 同版 PPTX/VSDX、已有图转可编辑 Office 形状、实验数据曲线图 |

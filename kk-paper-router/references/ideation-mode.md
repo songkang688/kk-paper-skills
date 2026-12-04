@@ -20,13 +20,13 @@
 | **#5** | **`idea-05-constraint-relax`** | 把现有基线算子写成**受约束的数学特例**，精准松弛最伤任务的 1 条隐性假设 | 追求零侵入、初始化逐位等价、公式极其优雅的结构创新 |
 | **#6** | **`idea-06-triz-contradiction`** | 用 TRIZ 尺度分离、正交轴向分解等消解「高精度 vs 低耗时/显存」工程死结 | 轻量化、实时性、显存或双指标此消彼长类难题 |
 | **#7** | **`light-idea`** + `idea-07-genealogy-delta` | 方法演化谱系树 + **Moonshot 冲刺 / Solid 稳妥 / Safe 保底**三档风险分层推演 | 想同时看激进新范式与稳健改良方案做风险对冲 |
-| **#8** | **`creative-thinking-for-research`** + `idea-08-domain-transform` | 8 大认知创造力框架 + **跨表征空间变换**（频域相幅/正交补空间/图谱扩散/几何不变量） | 常规空域/序列改法已饱和，需要换坐标系降维打击 |
+| **#8** | **`creative-thinking-for-research`** / **`brainstorming-research-ideas`** + `idea-08-domain-transform` | 10 大选题框架 + 8 大认知创造力透镜 + **跨表征空间变换**（频域相幅/正交补空间/图谱扩散/几何不变量） | 常规空域/序列改法已饱和，需要换坐标系降维打击 |
 | **#9** | **`hypothesis-generation`** / `scientific-brainstorming` + `idea-09-science-collider` | 科学假设证伪 + **跨学科第一性原理闭式算子碰撞**（除法增益/卡尔曼共轭融合/最优传输等） | 需要强数学物理可解释性与高格调公式推导 |
 | **#10** | **`paper-insight`** / `idea-mining` + `idea-10-gene-recombine` | 拆解近两年顶会前沿算子的「核心算子 + 成立前提 + 崩溃边界」基因，针对盲区重推导 | 想紧贴近两年最新顶会思路做内生融合二次创新 |
 
-### 3. 配套守门、查新与立项评估 Skills（全流程共用同一把尺）
+### 3. 配套守门、查新、打磨与立项评估 Skills（全流程共用同一把尺）
 - **防撞车查新**：`scoop-check`、`aris-novelty-check`、`gate-anti-collision`、`conf-search`、`lit-search`、`research-gap`
-- **反拼接与概念立项严审**：`gate-reframing-story`、`ccf-idea-reviewer`（纯概念期严审，不因未跑全量实验乱扣分）、`idea-quality`、`topic-framing`
+- **方案打磨与反拼接立项严审**：`aris-research-refine`（把模糊方向打磨成锚定问题、极简可落地的顶会方法方案）、`gate-reframing-story`、`ccf-idea-reviewer`（纯概念期严审，不因未跑全量实验乱扣分；调用 CCFA 系列时按其协作契约自动前置加载共享规则 `ccf-humanization` 与 `ccf-common`）、`idea-quality`、`topic-framing`
 - **魔鬼自辩与多方案对比**：`aris-kill-argument`（200 字一剑封喉拒稿攻防）、`gate-reviewer2-check`（公式与代码逐行对齐 + 等参数证伪对照）、`paper-version-compare`（多套方案横向排位）
 
 ---
